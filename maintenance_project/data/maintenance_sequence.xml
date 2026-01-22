@@ -1,0 +1,13 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_maintenance_request" model="ir.sequence">
+            <field name="name">Maintenance Request Sequence</field>
+            <field name="code">maintenance.request</field>
+            <field name="prefix">MPP</field>
+            <field name="suffix">-%(year)s</field> <!-- Agrega el año como sufijo -->
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>
+

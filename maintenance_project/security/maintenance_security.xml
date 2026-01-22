@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="0">
+    
+
+<!--🔹 Grupos y categoria para Administradores de Mis  Mantenimientos                -->
+
+        <record id="module_category_my_maintenance" model="ir.module.category">
+            <field name="name">Mis Mantenimientos</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- 🔹 Grupo para Administradores de Mantenimiento -->
+        <record id="group_my_maintenance_admin" model="res.groups">
+            <field name="name">Administrador de Mis Mantenimientos</field>
+            <field name="category_id" ref="module_category_my_maintenance"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/> <!-- Superadmin -->
+        </record>
+
+         <!-- AccountAnalyticLine -->
+        <record id="account_analytic_line_admin" model="ir.model.access">
+            <field name="name">access_account_analytic_line_admin</field>
+            <field name="model_id" ref="account.model_account_analytic_line"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceDashboard -->
+        <record id="maintenance_dashboard_admin" model="ir.model.access">
+            <field name="name">access_maintenance_dashboard_admin</field>
+            <field name="model_id" ref="model_maintenance_dashboard"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceEquipment -->
+        <record id="maintenance_equipment_admin" model="ir.model.access">
+            <field name="name">access_maintenance_equipment_admin</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+
+        <!-- MaintenanceKind -->
+        <record id="maintenance_kind_admin" model="ir.model.access">
+            <field name="name">access_maintenance_kind_admin</field>
+            <field name="model_id" ref="model_maintenance_kind"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- CustomEquipmentMaintenance -->
+        <record id="custom_equipment_maintenance_admin" model="ir.model.access">
+            <field name="name">access_custom_equipment_maintenance_admin</field>
+            <field name="model_id" ref="model_custom_equipment_equipment"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceTeam -->
+        <record id="maintenance_team_admin" model="ir.model.access">
+            <field name="name">access_maintenance_team_admin</field>
+            <field name="model_id" ref="maintenance.model_maintenance_team"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- ResManteUsers -->
+        <record id="res_mante_users_admin" model="ir.model.access">
+            <field name="name">access_res_mante_users_admin</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceTimeAccountLine -->
+        <record id="maintenance_time_account_line_admin" model="ir.model.access">
+            <field name="name">access_maintenance_time_account_line_admin</field>
+            <field name="model_id" ref="model_maintenance_time_account_line"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- ResManteCompany -->
+        <record id="res_mante_company_admin" model="ir.model.access">
+            <field name="name">access_res_mante_company_admin</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <record id="maintenance_plan_admin" model="ir.model.access">
+            <field name="name">access_maintenance_plan_admin</field>
+            <field name="model_id" ref="model_maintenance_plan"/>
+            <field name="group_id" ref="group_my_maintenance_admin"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+
+        <!-- 🔹 Grupo para Técnicos de Mantenimiento -->
+        <record id="group_my_maintenance_technician" model="res.groups">
+            <field name="name">Técnico de Mis Mantenimientos</field>
+            <field name="category_id" ref="module_category_my_maintenance"/>
+        </record>
+        
+
+            <record id="account_analytic_line_admin" model="ir.model.access">
+            <field name="name">access_account_analytic_line_admin</field>
+            <field name="model_id" ref="account.model_account_analytic_line"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceDashboard -->
+        <record id="maintenance_dashboard_admin" model="ir.model.access">
+            <field name="name">access_maintenance_dashboard_admin</field>
+            <field name="model_id" ref="model_maintenance_dashboard"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceEquipment -->
+        <record id="maintenance_equipment_admin" model="ir.model.access">
+            <field name="name">access_maintenance_equipment_admin</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+
+        <!-- MaintenanceKind -->
+        <record id="maintenance_kind_user" model="ir.model.access">
+            <field name="name">access_maintenance_kind_admin</field>
+            <field name="model_id" ref="model_maintenance_kind"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- CustomEquipmentMaintenance -->
+        <record id="custom_equipment_maintenance_user" model="ir.model.access">
+            <field name="name">access_custom_equipment_maintenance_admin</field>
+            <field name="model_id" ref="model_custom_equipment_equipment"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceTeam -->
+        <record id="maintenance_team_user" model="ir.model.access">
+            <field name="name">access_maintenance_team_admin</field>
+            <field name="model_id" ref="maintenance.model_maintenance_team"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- ResManteUsers -->
+        <record id="res_mante_users_user" model="ir.model.access">
+            <field name="name">access_res_mante_users_admin</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- MaintenanceTimeAccountLine -->
+        <record id="maintenance_time_account_line_user" model="ir.model.access">
+            <field name="name">access_maintenance_time_account_line_admin</field>
+            <field name="model_id" ref="model_maintenance_time_account_line"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- ResManteCompany -->
+        <record id="res_mante_company_user" model="ir.model.access">
+            <field name="name">access_res_mante_company_admin</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <record id="maintenance_plan_user" model="ir.model.access">
+            <field name="name">access_maintenance_plan_admin</field>
+            <field name="model_id" ref="model_maintenance_plan"/>
+            <field name="group_id" ref="group_my_maintenance_technician"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+<!--🔹 Grupos y categoria para Administradores de Mis  Mantenimientos-->
+</odoo>

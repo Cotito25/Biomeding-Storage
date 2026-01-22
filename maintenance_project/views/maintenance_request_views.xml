@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="hr_equipment_request_view_search_inherit" model="ir.ui.view">
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_search" />
+        <field name="arch" type="xml">
+
+            <!-- Reemplazar filtros de agrupación -->
+            <filter name="assigned" position="replace">
+                <filter string="Asignación por Técnicos" name="assigned_tecnic" context="{'group_by': 'user_id'}"/>
+                <filter string="Hospital" name="cliente" context="{'group_by': 'soport_equip_Cliente'}"/>
+                <filter string="Fecha programación" name="fecha_programada" context="{'group_by': 'fecha_programada'}"/>
+                <filter string="Analizador" name="equipment" context="{'group_by': 'soport_equipments_id'}"/>
+            </filter>
+
+            <!-- Reemplazar filtro de mis mantenimientos -->
+            <filter name="my_maintenances" position="replace">
+                <filter string="Mis asignaciones" name="my_assigned" domain="[('user_id', '=', uid)]"/>
+            </filter>
+
+            <!-- Ocultar campos estándar -->
+            <field name="category_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="user_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="equipment_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+           
+            <field name="name" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="maintenance_team_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Agregar campos personalizados -->
+            <search position="inside">
+                <field name="employee_id" invisible="1"/>
+                <field name="user_id" string="Técnico asignado" filter_domain="[('user_id', 'ilike', self)]"/>
+                <field name="soporte_responsable_tecnico" string="Responsable"/>
+                <field name="soport_equip_Cliente" string="Hospital"/>
+                <field name="soport_equip_model" string="Modelo"/>
+                <field name="soport_equip_marca" string="Marca"/>
+                <field name="soport_equip_category" string="Categoría"/>
+                <field name="maintenance_team_id" string="Departamento" filter_domain="[('maintenance_team_id', 'ilike', self)]"/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="hr_equipment_request_view_tree" model="ir.ui.view">
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree" />
+        <field name="arch" type="xml">
+           
+            <field name="category_id" position="after">
+                <field name="project_id" optional="hide" groups="project.group_project_user" />
+            </field>
+            
+            <field name="name" position="after">
+                <field name="soport_equipments_id" optional="show"/>
+            </field>
+            
+            <field name="user_id" position="attributes">
+                <attribute name="string">Técnico Asignado</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="Custom_hr_equipment_request_view_kanban" model="ir.ui.view">
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_kanban" />
+        <field name="arch" type="xml">
+            
+            <!-- Agregar ribbon -->
+            <kanban position="inside">
+                <field name="soport_equip_is_operativo"/>
+                <field name="project_id"/>
+                <field name="maintenance_running"/>
+                <field name="start_time"/>
+                <field name="ticket_run"/>
+                <field name="mantenimiento_atrasado"/>
+                <field name="done"/>
+                <field name="is_not_completed"/>
+                <field name="is_programed"/>
+            </kanban>
+
+            <templates position="before">
+                <field name="fecha_programada"/>
+            </templates>
+
+            <!-- Modificar el template -->
+            <t t-name="card" position="replace">
+                <t t-name="card">
+                    <div t-attf-class="oe_kanban_global_click">
+                        <!-- Ribbon -->
+                        <widget name="web_ribbon"
+                                title="No Operativo"
+                                invisible="soport_equip_is_operativo != 'No operativo'"
+                                bg_color="text-bg-danger"/>
+                        
+                        <!-- Header -->
+                        <div class="kanban-card-header">
+                            <field name="name"/>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="o_kanban_record_body">
+                            <div style="padding-top:5px;">
+                                <strong><field name="soport_equip_model"/></strong> || <field name="soport_equipments_id"/>
+                            </div>
+                            <div>
+                                <strong></strong> <field name="soport_equip_Cliente"/>
+                            </div>
+                            <div>
+                                <field name="soport_equip_area_inst"/>     
+                            </div>
+                            
+                            <!-- Estados -->
+                            <t t-if="record.maintenance_running.raw_value">
+                                <div style="margin-top: 5px; background-color: orange; color:black; padding: 2px 4px; border-radius: 4px; text-align: center; font-size: 10px; line-height: 1; display: block; width: 80px;">
+                                    En progreso
+                                </div>
+                            </t>
+                            <t t-elif="record.mantenimiento_atrasado.raw_value">
+                                <div style="margin-top: 5px; background-color: yellow; color: black; padding: 2px 4px; border-radius: 4px; text-align: center; font-size: 10px; line-height: 1; display: block; width: 80px;">
+                                    Atrasado
+                                </div>
+                            </t>
+                            <t t-elif="record.is_not_completed.raw_value">
+                                <div style="margin-top: 5px; background-color: red; color: white; padding: 2px 4px; border-radius: 4px; text-align: center; font-size: 10px; line-height: 1; display: block; width: 100px;">
+                                    No Completado
+                                </div>
+                            </t>
+                            <t t-elif="record.done.raw_value">
+                                <div style="margin-top: 5px; background-color: green; color: white; padding: 2px 4px; border-radius: 4px; text-align: center; font-size: 10px; line-height: 1; display: block; width: 80px;">
+                                    Completado
+                                </div>
+                            </t>
+                            <t t-elif="record.is_programed.raw_value">
+                                <div style="margin-top: 5px; background-color: blue; color: white; padding: 2px 4px; border-radius: 4px; text-align: center; font-size: 10px; line-height: 1; display: block; width: 80px;">
+                                    Programado
+                                </div>
+                            </t>
+
+                            <field name="fecha_programada"/>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="oe_kanban_bottom_right">
+                            <field name="kanban_state" widget="state_selection"/>
+                            <div>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <record id="action_report_maintenance" model="ir.actions.report">
+        <field name="name">Reporte de Mantenimiento</field>
+        <field name="model">maintenance.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_project.report_maintenance_template</field>
+        <field name="print_report_name">'mantenimiento_%s.pdf' % (object.id)</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="view_maintenance_activity" model="ir.ui.view">
+        <field name="name">maintenance.request.activity</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="fecha_programada" js_class="maintenance_kanban">
+                <field name="fecha_programada"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="o_kanban_record_body">
+                                <strong>
+                                    <t t-out="luxon.DateTime.fromISO(record.fecha_programada.raw_value).toFormat('LLLL')"/>
+                                </strong>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="hr_equipment_request_view_form" model="ir.ui.view">
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form" />
+        <field name="arch" type="xml">
+            
+            <!-- Agregar botones en header -->
+            <header position="inside">
+                <button name="%(action_report_maintenance)d" 
+                        type="action" 
+                        string="Imprimir Informe" 
+                        class="btn-primary"
+                        invisible="not id"/>
+                <button name="action_send_wp" 
+                        string="Enviar por WhatsApp" 
+                        type="object" 
+                        class="btn-primary"
+                        invisible="not id"/>
+            </header>
+
+            <!-- Agregar ribbon antes del sheet -->
+            <sheet position="before">
+                <field name="soport_equip_is_operativo" invisible="1"/>
+                <widget name="web_ribbon" 
+                        title="No Operativo" 
+                        invisible="soport_equip_is_operativo != 'No operativo'" 
+                        bg_color="text-bg-danger"/>
+            </sheet>
+
+            <!-- Ocultar el campo name original -->
+            <field name="name" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Ocultar equipment_id estándar -->
+            <field name="equipment_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Reemplazar schedule_date con fecha_programada -->
+            <field name="schedule_date" position="replace">
+                <field name="fecha_programada"/>
+                <field name="fecha_programada_tolerancia" readonly="1"/>
+            </field>
+
+            <!-- SECCIÓN PRINCIPAL: Agregar campos de equipo personalizado -->
+            <field name="equipment_id" position="after">
+                <!-- Campos ocultos para lógica -->
+                <field name="maintenance_running" invisible="1"/>
+                <field name="start_time" invisible="1"/>
+                <field name="ticket_run" invisible="1"/>
+                <field name="done" invisible="1"/>
+                
+                <!-- Información principal del equipo -->
+                <field name="create_date" string="Fecha de creación" readonly="1"/>
+                <field name="soport_equipments_id" 
+                    string="Analizador" 
+                    placeholder="Seleccione un equipo..."/>
+                
+                <!-- Campos relacionados al equipo (se llenan automáticamente) -->
+                <field name="soport_equip_model" readonly="1" string="Modelo"/>
+                <field name="soport_equip_marca" readonly="1" string="Marca"/>
+                <field name="soport_equip_category" readonly="1" string="Categoría"/>
+                <field name="soport_equip_Cliente" readonly="1" string="Hospital/Cliente"/>
+                <field name="soport_equip_area_inst" readonly="1" string="Área de instalación"/>
+                <field name="report_link_mantenance" widget="url" invisible="1"/>
+            </field>
+
+            <!-- SECCIÓN TÉCNICO: Agregar antes de maintenance_team_id -->
+            <field name="maintenance_team_id" position="before">
+                <!-- Responsable técnico -->
+                <field name="soporte_responsable_tecnico" string="Responsable Técnico" readonly="1"/>
+                <field name="user_id" string="Técnico asignado"/>
+                <field name="assigned_user" invisible="1"/>
+                
+                <!-- Programación -->
+                <field name="is_programed" string="¿Visita programada?"/>
+                
+                <!-- Contacto médico -->
+                <field name="contacto_secundario" 
+                    string="Médico responsable"
+                    domain="[('parent_id', '=', soport_equip_Cliente)]"
+                    context="{'default_parent_id': soport_equip_Cliente}"/>
+                <field name="telefono_movil_medico" string="Teléfono" readonly="1"/>
+                
+                <!-- Información del equipo -->
+                <field name="soport_equip_year_inst" readonly="1" string="Año de instalación"/>
+                <field name="soport_equip_type_contrat" readonly="1" string="Tipo de contrato"/>
+                
+                <!-- Garantías -->
+                <field name="soporte_estatus_garantia_fabrica_display"
+                    string="Garantía Fábrica"
+                    widget="badge"
+                    decoration-success="soporte_estatus_garantia_fabrica_display == 'vigente'"
+                    decoration-danger="soporte_estatus_garantia_fabrica_display == 'no_vigente'"
+                    readonly="1"/>
+                <field name="soporte_estatus_garantia_interna_display"
+                    string="Garantía Interna"
+                    widget="badge"
+                    decoration-success="soporte_estatus_garantia_interna_display == 'vigente'"
+                    decoration-danger="soporte_estatus_garantia_interna_display == 'no_vigente'"
+                    readonly="1"/>
+                
+                <!-- Campos ocultos para garantías -->
+                <field name="soporte_estatus_garantia_fabrica" invisible="1"/>
+                <field name="soporte_estatus_garantia_interna" invisible="1"/>
+            </field>
+
+            <!-- Ocultar campos no necesarios -->
+            <field name="maintenance_team_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            
+            <field name="company_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Agregar project y task -->
+            <field name="priority" position="after">
+                <field name="project_id" groups="project.group_project_user"/>
+                <field name="task_id" 
+                    domain="[('project_id', '=', project_id)]" 
+                    context="{'default_project_id': project_id}" 
+                    groups="project.group_project_user"/>
+            </field>
+
+            <field name="priority" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- PESTAÑAS PERSONALIZADAS -->
+            <notebook position="inside">
+                <!-- Pestaña: Informe Técnico -->
+                <page string="Informe Técnico" name="informe_tecnico">
+                    <group>
+                        <field name="attachment_file"
+                            widget="binary"
+                            filename="attachment_filename"
+                            string="Cargar archivo de respaldo"/>
+                        <field name="attachment_filename" invisible="1"/>
+                        <field name="attachment_file" 
+                            widget="image" 
+                            readonly="1" 
+                            string="Vista previa"
+                            invisible="not attachment_file"/>
+                    </group>
+                </page>
+                
+                <!-- Pestaña: Guía de mantenimiento -->
+               
+                
+                <!-- Pestaña: Descripción técnica -->
+                <page string="Descripción técnica" name="descripcion_tecnica">
+                    <field name="informe_tecnico" 
+                        nolabel="1" 
+                        placeholder="Escriba aquí el informe técnico detallado..." 
+                        widget="html"/>
+                </page>
+                
+                <!-- Pestaña: Observaciones -->
+                <page string="Observaciones" name="observaciones">
+                    <field name="observation" 
+                        nolabel="1" 
+                        placeholder="Observaciones generales del mantenimiento..." 
+                        widget="html"/>
+                </page>
+                
+                
+                
+                <!-- Pestaña: Timesheets (si está habilitado hr_timesheet) -->
+                <page string="Timesheets"
+                    name="timesheets"
+                    invisible="not project_id"
+                    groups="hr_timesheet.group_hr_timesheet_user">
+                    <group>
+                        <group>
+                            <field name="planned_hours" widget="float_time"/>
+                            <field name="timesheet_total_hours" widget="timesheet_uom" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="progress" widget="progressbar"/>
+                            <field name="remaining_hours" widget="timesheet_uom" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="timesheet_ids"
+                        context="{'default_project_id': project_id, 'default_task_id': task_id}">
+                        <list editable="bottom">
+                            <field name="company_id" column_invisible="1"/>
+                            <field name="project_id" column_invisible="1"/>
+                            <field name="task_id" column_invisible="1"/>
+                            <field name="employee_id" required="1" invisible="1"/>
+                            <field name="user_id" required="1"/>
+                            <field name="name" required="1"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="attachment_views_form" model="ir.ui.view">
+        <field name="name">maintenance.request.attachment.form</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <form string="Archivos Adjuntos">
+                <sheet>
+                    <group>
+                        <field name="attachment_file" filename="attachment_filename" widget="binary" string="Subir archivo"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="inherited_hr_equipment_view_calendar" model="ir.ui.view">
+        <field name="name">equipment.request.calendar.inherited</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_calendar"/>
+        <field name="arch" type="xml">
+            
+            <calendar position="attributes">
+                <attribute name="date_start">fecha_programada</attribute>
+            </calendar>
+            
+            <!-- Agregar campos personalizados -->
+            <calendar position="inside">
+                <field name="soport_equip_model"/>
+                <field name="soport_equip_marca"/>
+                <field name="soport_equip_category"/>
+                <field name="soport_equip_area_inst"/>
+                <field name="soport_equip_year_inst"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Acción para cronograma personalizado -->
+    <record id="action_custom_cronograma" model="ir.actions.client">
+        <field name="name">Cronograma</field>
+        <field name="tag">custom_cronogram</field>
+    </record>
+
+    <record id="custom_request_action" model="ir.actions.act_window">
+        <field name="name">Mis mantenimientos</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">kanban,list,form,pivot,graph,calendar,activity</field>
+        <field name="view_id" ref="Custom_hr_equipment_request_view_kanban"/>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Agrega un nuevo mantenimiento
+            </p>
+            <p>
+                Sigue el proceso de la solicitud y comunícate con el colaborador.
+            </p>
+        </field>
+    </record>
+
+  
+
+    <!-- Menús -->
+    <menuitem id="mis_mantennaces_menu" 
+              name="Mis Mantenimientos" 
+              parent="maintenance.menu_m_request" 
+              action="custom_request_action" 
+              sequence="1"/>
+    
+    <menuitem id="maintenance_cronogram_menu" 
+              name="Dashboard Mantenimiento" 
+              parent="maintenance.menu_m_request" 
+              action="action_custom_cronograma"
+              sequence="2"/>
+
+</odoo>

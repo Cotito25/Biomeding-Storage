@@ -1,0 +1,541 @@
+<odoo>
+
+<!-- ********************************Equipos*******************************************************-->  
+    
+
+    <!-- Vista de árbol para el modelo -->
+    <record id="view_custom_equipment_list" model="ir.ui.view">
+        <field name="name">custom.equipment.list</field>
+        <field name="model">custom_equipment.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Equipments">
+                    <field name="number_code" string="Código Equipo" required="1"/>
+                    <field name="modelo" string="Modelo Equipo" required="1"/>
+                    <field name="serial_number" string="Serial Equipo" required="1"/>
+                    <field name="category_id" string="Categoría/Especialidad" required="1"/>
+                    <field name="state_id" string="Departamento" required="1"/>
+                    <field name="city_id" context="{'default_state_id': state_id}" required="1"/>
+                    <field name="brand" string="Marca" required="1"/>
+                    <field name="year_instalation" string="Año de instalación"/>
+                    <field name="date_instalation" required="1"/>
+                    <field name="features" string="Condición del equipo"/>
+                    <field name="delivery_method" string="Metodo de entrega"/>
+                    <field name="client_id" required="1"/>
+                    <field name="is_operativo" string="Equipo operativo"/>
+                    <field name="is_productivo" string="Equipo productivo"/>
+                    <field name="installation_area" string="Área de instalación"/>
+                    <field name="installation_sub__area" string="Sub-area de instalación"/>
+                    <field name="responsible_technician" string="Técnico" required="1"/>
+                    <field name="biochemical" string="Bioquimico" required="1"/>
+                    <field name="Assigned_seller" string="Vendedor" required="1"/>
+                    <field name="active" string="Activo" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de formulario para el modelo -->
+    <record id="view_custom_equipment_form" model="ir.ui.view">
+        <field name="name">custom.equipment.form</field>
+        <field name="model">custom_equipment.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Custom Equipment">
+                <sheet>
+                 <field name="number_code" nolabel="1" readonly="1" class="oe_inline" style="font-weight: bold; font-size: 30px; text-align: center; padding: 10px;" />
+                    <group>
+                        <group>
+                            <field name="modelo" string="Modelo Equipo" required="1" style="background-color: #dbf9d4;"/>
+                            <field name="serial_number" string="Serial Equipo" required="1" style="background-color: #dbf9d4;" />
+                            <field name="category_id" string="Categoría/Especialidad" required="1"/>
+                            <field name="state_id" string="Departamento" required="1" style="background-color: #dbf9d4;"/>
+                            <field name="city_id" context="{'default_state_id': state_id}" required="1" style="background-color: #dbf9d4;"/>
+                            <field name="brand" string="Marca" required="1" style="background-color: #dbf9d4;"/>
+                            <field name="responsible_technician" string="Técnico responsable " />
+                            <field name="biochemical" string="Aplicacionista" />
+                            <field name="Assigned_seller" string="Vendedor asignado" /> 
+                            <field name="status_garantia_interna"
+                                string="Garantía Interna"
+                                widget="badge"
+                                decoration-success="status_garantia_interna == 'Vigente'"
+                                decoration-danger="status_garantia_interna == 'No Vigente'" />
+                            <field name="equipment_alcaldia" string="Alcaldia?"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                            <field name="country_id" readonly="1"/>
+
+
+
+                        </group>
+                        <group>
+                            <field name="features" string="Condición del equipo" />
+                            <field name="delivery_method" string="Metodo de entrega" />
+                            <field name="client_id" required="1" style="background-color: #dbf9d4;" string="Hospital/Cliente"/>
+                            <field name="is_operativo" string="Equipo operativo" />
+                            <field name="is_productivo" string="Equipo productivo" />
+                            <field name="installation_area" string="Área de instalación" />
+                            <field name="installation_sub__area" string="Sub-Area de instalación" />
+                            <field name="year_instalation" 
+                                        string="Estado de instalación"
+                                        widget="badge"
+                                        decoration-success="year_instalation == 'Base Instalada'"
+                                        decoration-danger="year_instalation == 'Sin fecha de instalación'" />
+                            <field name="date_instalation" />
+                            <field name="status_garantia_fabrica"
+                                string="Garantía Fábrica"
+                                widget="badge"
+                                decoration-success="status_garantia_fabrica == 'Vigente'"
+                                decoration-danger="status_garantia_fabrica == 'No Vigente'" />
+                            <field name="mantenimientos_actualizados" string="Mantenimientos actualizados?" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" string="description  " />
+                        </page>
+                        <page string="Repuestos">
+                          <field name="repuesto_ids" nolabel="1" />
+                        </page>
+                        <page string="Garantias">
+                            <group>
+                                <group>
+                                    <field name="date_fabrication" string="Fecha de fabricación"  />
+                                    <field name="start_manufacturing_warranty" string="Inicio garantia(Fabrica)" />
+                                    <field name="start_internal_warranty" string="Inicio garantia(Interna)" />
+                                </group>
+                                <group>
+                                    <field name="delivery_date" string="Fecha de entrega" />
+                                    <field name="end_manufacturing_warranty" string="Fin garantia(Fabrica)" />
+                                    <field name="end_internal_warranty" string="Fin garantia(Interna)" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Guía de mantenimiento">
+                            <button name="action_generar_mantenimiento"
+                                string="Generar Mantenimiento"
+                                type="object" />
+
+                            <field name="guia_planes" nolabel="1" /> 
+                        </page>
+                        <page string="Historico de clientes">
+                            <field name="client_history_ids" nolabel="1" /> 
+                        </page>
+                        <page string="QR Equipo">
+                            <div style="text-align: center; padding-top: 10px;">        
+                                <field name="qr_code_image" widget="image" style="width: 250px; height: 250px;" />
+                            </div>
+                        </page>
+                       
+
+                    </notebook>
+                </sheet>
+                    
+            </form>
+        </field>
+    </record>
+
+    <!--vista kamban -->  
+    <record id="view_equipment_kanban" model="ir.ui.view">
+        <field name="name">custom_equipment.equipment.kanban</field>
+        <field name="model">custom_equipment.equipment</field>
+        <field name="arch" type="xml">
+            <kanban records_draggable="0">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record" style="display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #ccc; border-radius: 0px; padding: 0px; width: 100%; margin: 0 0 10px;">
+                            
+                            <!-- Condicionamos el estilo según el valor de "is_operativo" -->
+                            <h5 t-att-style="record.is_operativo.raw_value === 'No operativo' ? 
+                                            'background-color: red; color: white; padding: 2px; border-radius: 1px; display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 0;' 
+                                            : 'background-color: #505581; color: white; padding: 2px; border-radius: 1px; display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 0;'">
+                                
+                                <!-- Elemento que ocupa el 30% -->
+                                <div style="padding: 2px; border-radius: 5px; flex: 0 0 30%; text-align: left;">
+                                    <span><field name="number_code" nolabel="1" /></span>
+                                </div>
+
+                                <!-- Elemento que ocupa el 70% -->
+                                <div style="padding: 2px; border-radius: 5px; flex: 0 0 70%; text-align: right;">
+                                    <span><field name="serial_number" /></span>
+                                </div>
+                            </h5>
+
+                            <div class="o_kanban_details" style="border-color: white; background-color: #f2f2f2; padding: 5px; border-radius: 1px; width: 100%;">
+                                <div>
+                                    <field name="is_operativo" invisible="1"/>
+                                    <strong>Modelo:</strong> <field name="modelo"/> | <field name="category_id"/> 
+                                </div>
+                                <div>
+                                    <strong>Dpto:</strong> <field name="state_id"/> 
+                                </div>
+                                <div>
+                                    <strong>Año instalación:</strong> <field name="year_instalation" 
+                                        string="Estado de instalación"
+                                        widget="badge"
+                                        decoration-success="year_instalation == 'Base Instalada'"
+                                        decoration-danger="year_instalation == 'Sin fecha de instalación'" />
+
+                                </div>
+                                <div>
+                                    <strong>Cliente:</strong> <field name="client_id"/>
+                                </div>
+                                <div>
+                                    <strong>Área:</strong> <field name="installation_area"/>/<field name="installation_sub__area" nolabel="1"/>
+                                </div>
+                                  <div>
+                                    <strong>Responsable:</strong> <field name="responsible_technician"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+
+    <!--vista de busqueda--> 
+    <record id="view_equipment_search" model="ir.ui.view">
+        <field name="name">custom_equipment.equipment.search</field>
+        <field name="model">custom_equipment.equipment</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Equipos">
+                <field name="serial_number" string="Número de Serie"/>
+                <field name="number_code" string="Código equipo"/>
+                <field name="client_id" string="Cliente" domain="[('id', '=', client_id)]"/>
+                <field name="modelo" string="Modelo Equipo" domain="[('id', '=', modelo)]"/>
+                <field name="responsible_technician" string="Técnico" />
+                <field name="category_id" string="Categoría/Especialidad" domain="[('id', '=', category_id)]"/>
+                <field name="city_id" string="Ciudad" />
+                <field name="brand" string="Marca" />
+                <field name="features" string="Condición del equipo" />
+                <field name="year_instalation" string="Año de instalación" />
+                <field name="date_instalation" />
+                <field name="delivery_method" string="Metodo de entrega"  />
+                <field name="state_id" string="Departamento" />
+                <field name="is_operativo" string="Equipo operativo" />
+                <field name="is_productivo" string="Equipo productivo" />
+                <field name="creation_date" string="Fecha de creacion"  />
+                <filter string="Archivados" name="archived" domain="[('active', '=', False)]"/>
+                <filter string="No operativos" name="active" domain="[('is_operativo', '=', 'No operativo')]" />
+                <filter string="No productivos" name="active" domain="[('is_productivo', '=', 'No')]" />
+                <filter string="Por Cliente" name="group_by_client" context="{'group_by': 'client_id'}"/>
+                <filter string="Modelo Equipo" name="modelo" context="{'group_by': 'modelo'}"/>
+                <filter string="Técnico" name="responsible_technician" context="{'group_by': 'responsible_technician'}"/>
+                <filter string="Categoría/Especialidad" name="category_id" context="{'group_by': 'category_id'}"/>
+                <filter string="Ciudad" name="city_id" context="{'group_by': 'city_id'}"/>
+                <filter string="Marca" name="brand" context="{'group_by': 'brand'}"/>
+                <filter string="Condición del equipo" name="features" context="{'group_by': 'features'}"/>
+                <filter string="Año de instalación" name="year_instalation" context="{'group_by': 'year_instalation'}"/>
+                <filter string="Fecha de instalación" name="date_instalation" context="{'group_by': 'date_instalation'}"/>
+                <filter string="Método de entrega" name="delivery_method" context="{'group_by': 'delivery_method'}"/>
+                <filter string="Departamento" name="state_id" context="{'group_by': 'state_id'}"/>
+
+            </search>
+        </field>
+    </record>
+
+
+    <!--vista Calendario -->  
+    <record id="view_custom_equipment_calendar" model="ir.ui.view">
+        <field name="name">custom.equipment.calendar</field>
+        <field name="model">custom_equipment.equipment</field>
+        <field name="arch" type="xml">
+            <calendar string="Equipos" date_start="date_instalation" date_stop="date_instalation">
+                <field name="modelo"/>
+                <field name="serial_number"/>
+                <field name="number_code"/>
+                <field name="state_id"/>
+                <field name="category_id"/>
+                <field name="date_instalation"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!--vista tabla dinamica -->  
+    <record id="view_custom_equipment_pivot" model="ir.ui.view">
+        <field name="name">custom.equipment.pivot</field>
+        <field name="model">custom_equipment.equipment</field>
+        <field name="arch" type="xml">
+            <pivot string="Equipos">
+                <field name="date_instalation" type="col"/> 
+                <field name="state_id" type="row"/> 
+                <field name="category_id" type="row"/>
+                <field name="modelo" type="row"/> <!-- Agrupar por modelo -->
+                <field name="date_instalation" type="col"/> <!-- Agrupar por año de instalación -->
+            </pivot>
+        </field>
+    </record>
+
+
+    <!--vista tabla dinamica -->  
+    <record id="view_custom_equipment_graph" model="ir.ui.view">
+        <field name="name">custom.equipment.graph</field>
+        <field name="model">custom_equipment.equipment</field>
+        <field name="arch" type="xml">
+            <graph string="Gráfico de Equipos" type="bar">
+                <field name="modelo" type="row"/> <!-- Agrupar por modelo -->
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_custom_equipment_equipment" model="ir.actions.act_window">
+        <field name="name">Equipments</field>
+        <field name="res_model">custom_equipment.equipment</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="custom_equipment_heldesk.view_equipment_search"/>
+        <field name="help" type="html">
+            <p>Use this action to manage your custom equipment records.</p>
+        </field>
+    </record>
+
+
+    <record id="action_export_qr_excel_ir" model="ir.actions.server">
+        <field name="name">Exportar QR a Excel</field>
+        <field name="model_id" ref="model_custom_equipment_equipment"/>
+        <field name="binding_model_id" ref="model_custom_equipment_equipment"/>
+        <field name="state">code</field>
+        <field name="code">action = model.export_qr_to_excel()</field>
+    </record>
+    
+<!-- ********************************Fin Equipos*******************************************************-->  
+
+
+
+ <!-- ********************************MODELOS DE EQUIPOS*******************************************************-->  
+        <!-- Vista de Tipos de Mantenimientos -->
+        <record id="action_import_tasks" model="ir.actions.act_window">
+            <field name="name">Importar Tareas</field>
+            <field name="res_model">mantenimiento.tarea</field> <!-- Modelo donde se importarán los datos -->
+            <field name="view_mode">list</field> <!-- Vista de formulario -->
+            <field name="target">new</field> <!-- Redirigir a una nueva ventana emergente -->
+            <field name="context">{'import': True}</field> <!-- Esto habilita la interfaz de importación -->
+        </record>
+
+
+
+        <record id="view_model_equipment_form" model="ir.ui.view">
+            <field name="name">equipment.model.form</field>
+                <field name="model">equipment.model</field>
+                <field name="arch" type="xml">
+                    <form string="Model Equipment">
+                        <sheet>
+                            <group>
+                                <field name="name" string="Model Name" required="1"/>
+                                <field name="description" string="Description"/>
+                                <field name="category_id" string="Category"/>
+                                <field name="image" widget="image" class="oe_avatar" options="{'size': [128, 128]}"/>
+                            </group>
+                            <notebook>
+                            <page string="Guias de mantenimiento">
+                                <button name="%(action_import_tasks)d" type="action" string="Importar Tareas" class="oe_highlight"/>
+                                <field name="plan_equipo" nolabel="1" widget="one2many"/>
+                            </page>
+                        </notebook>
+                        </sheet>
+                        
+                        
+                    </form>
+                </field>
+        </record>
+
+        
+
+        <record id="view_model_equipment_list" model="ir.ui.view">
+            <field name="name">equipment.model.list</field>
+            <field name="model">equipment.model</field>
+            <field name="arch" type="xml">
+                <list string="Modelos de Equipos">
+                    <field name="name" string="Name"/>
+                    <field name="description" string="Description"/>
+                    <field name="category_id" string="Category"/>
+                </list>
+            </field>
+        </record>
+
+
+        <!-- Acción para Tipos de Mantenimientos -->
+        <record id="action_model_equipment_type" model="ir.actions.act_window">
+            <field name="name">Modelos Equipos</field>
+            <field name="res_model">equipment.model</field> 
+            <field name="view_mode">kanban,list,form</field>
+        </record>
+
+         <!--vista kamban -->  
+        <record id="view_model_equipment_kanban" model="ir.ui.view">
+            <field name="name">equipment.model.kanban</field>
+                <field name="model">equipment.model</field>
+                <field name="arch" type="xml">
+                <kanban string="Tipos de Mantenimiento por categoria">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_record" style="display: flex; align-items: center;">
+                                <div class="o_kanban_image" style="margin-right: 10px;">
+                                    <t t-if="record.id">
+                                        <field name="image" widget="image" class="img img-fluid" style="max-width: 100px; max-height: 100px;"/>
+                                    </t>
+                                </div>
+                                <div class="o_kanban_details">
+                                        <strong><field name="name"/></strong><br />
+                                        <field name="description" string="Description"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+       
+ <!-- ********************************MODELOS DE EQUIPOS*******************************************************-->        
+
+
+ <!-- ********************************planes de equipos*******************************************************-->
+  
+    <record id="view_mantenimiento_plan_list" model="ir.ui.view">
+        <field name="name">mantenimiento.plan.list</field>
+        <field name="model">mantenimiento.plan</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" >
+                <field name="tarea_id"/>
+                <field name="frecuencia"/>
+                <field name="model_plan" invisible="1"/>
+                <field name="year" readonly="1"/>
+
+               
+                <field name="mes_1"
+                    decoration-danger="mes_1 == 'programado'" 
+                    decoration-success="mes_1 == 'completado'" />
+               
+                <field name="mes_2"
+                    decoration-danger="mes_2 == 'programado'" 
+                    decoration-success="mes_2 == 'completado'" />
+                <field name="mes_3"
+                    decoration-danger="mes_3 == 'programado'" 
+                    decoration-success="mes_3 == 'completado'" />
+                <field name="mes_4"
+                    decoration-danger="mes_4 == 'programado'" 
+                    decoration-success="mes_4 == 'completado'" />
+                <field name="mes_5"
+                    decoration-danger="mes_5 == 'programado'" 
+                    decoration-success="mes_5 == 'completado'" />
+                <field name="mes_6"
+                    decoration-danger="mes_6 == 'programado'" 
+                    decoration-success="mes_6 == 'completado'" />
+                <field name="mes_7"
+                    decoration-danger="mes_7 == 'programado'" 
+                    decoration-success="mes_7 == 'completado'" />
+                <field name="mes_8"
+                    decoration-danger="mes_8 == 'programado'" 
+                    decoration-success="mes_8 == 'completado'" />
+                <field name="mes_9"
+                    decoration-danger="mes_9 == 'programado'" 
+                    decoration-success="mes_9 == 'completado'" />
+                <field name="mes_10"
+                    decoration-danger="mes_10 == 'programado'" 
+                    decoration-success="mes_10 == 'completado'" />
+                <field name="mes_11"
+                    decoration-danger="mes_11 == 'programado'" 
+                    decoration-success="mes_11 == 'completado'" />
+                <field name="mes_12"
+                    decoration-danger="mes_12 == 'programado'" 
+                    decoration-success="mes_12 == 'completado'" />
+            </list>
+        </field>
+    </record>
+    
+    
+
+    <record id="action_mantenimiento_plan" model="ir.actions.act_window">
+        <field name="name">Planes de Mantenimiento</field>
+        <field name="res_model">mantenimiento.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_mantenimiento_plan_list"/>
+    </record>
+ 
+<!-- ********************************MODELOS DE EQUIPOS *******************************************************-->
+
+
+<!-- ********************************Tareas equipos*******************************************************-->
+    <record id="view_tarea_modelo_list" model="ir.ui.view">
+            <field name="name">mantenimiento.tarea.list</field>
+            <field name="model">mantenimiento.tarea</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" >
+                    <field name="name"/>
+                    <field name="descripcion"/>
+                    <field name="frecuencia"/>
+                    <field name="modelo" readonly="1"/>
+                
+                </list>
+            </field>
+    </record>
+     <record id="action_custom_equipments_tareas" model="ir.actions.act_window">
+        <field name="name">Tareas</field>
+        <field name="res_model">mantenimiento.tarea</field> <!-- Modelo de categorías -->
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_tarea_modelo_list"/> <!-- Vista de categorías -->
+    </record>
+<!-- ********************************Fin Tareas equipos*******************************************************-->
+
+
+<!-- ********************************Ciudades equipos*******************************************************-->
+    <record id="view_ciudades_list" model="ir.ui.view">
+            <field name="name">custom_equipment.city.list</field>
+            <field name="model">custom_equipment.city</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" >
+                    <field name="name"/>
+                    <field name="state_id"/>
+                </list>
+            </field>
+    </record>
+     <record id="action_custom_equipments_ciudades" model="ir.actions.act_window">
+        <field name="name">Ciudades</field>
+        <field name="res_model">custom_equipment.city</field> <!-- Modelo de categorías -->
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ciudades_list"/> <!-- Vista de categorías -->
+    </record>
+<!-- ********************************Fin Ciudades equipos*******************************************************-->
+
+
+<!-- ********************************Categorias equipos*******************************************************-->
+    <record id="view_category_list" model="ir.ui.view">
+            <field name="name">custom_equipment.category.list</field>
+            <field name="model">custom_equipment.category</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" >
+                    <field name="name"/>
+                    <field name="short_name"/>
+                    <field name="description"/>
+                    <field name="color" widget="color_picker"/>
+                </list>
+            </field>
+    </record>
+
+    <record id="action_custom_equipments_categoria" model="ir.actions.act_window">
+        <field name="name">Categorías</field>
+        <field name="res_model">custom_equipment.category</field> <!-- Modelo de categorías -->
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_category_list"/> <!-- Vista de categorías -->
+    </record>
+<!-- ********************************Fin categorias equipos*******************************************************-->
+
+
+<!-- ********************************Historial clientes*******************************************************-->
+    <record id="view_equipment_client_history_list" model="ir.ui.view">
+        <field name="name">equipment.client.history.list</field>
+        <field name="model">equipment.client.history</field>
+        <field name="arch" type="xml">
+            <list string="Histórico de cambios de cliente para equipos" editable="bottom">
+                <field name="equipment_id" readonly="1"/>
+                <field name="old_client" readonly="1"/>
+                <field name="new_client" readonly="1"/>
+                <field name="reason"/>
+                <field name="change_date" readonly="1"/>
+                <field name="created_by" readonly="1"/>
+            </list>
+        </field>
+    </record>
+<!-- ********************************Fin Historial clientes*******************************************************-->
+
+    
+
+</odoo>

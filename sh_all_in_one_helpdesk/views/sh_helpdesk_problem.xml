@@ -1,0 +1,291 @@
+<odoo>
+
+    <record id="view_helpdesk_problem_tree" model="ir.ui.view">
+        <field name="name">helpdesk.problem.tree</field>
+        <field name="model">helpdesk.problem</field>
+        <field name="arch" type="xml">
+            <list string="Problemas">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="tickets_id"/>
+                <field name="equipment_id"/>
+                <field name="reported_by"/>
+                <field name="severity_id"/>
+                <field name="state_id"/>
+                <field name="date_report"/>
+                <field name="salesperson_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_problem_form" model="ir.ui.view">
+        <field name="name">helpdesk.problem.form</field>
+        <field name="model">helpdesk.problem</field>
+        <field name="arch" type="xml">
+            <form string="Problema">
+                <sheet>
+
+                        <div class="text-center">
+                            <field name="code" readonly="1" nolabel="1" class="fw-bold fs-3 text-primary"/>
+                        </div>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                        <group>
+                            <field name="tickets_id" readonly="1"/>
+                            <field name="equipment_id"/>
+                            <field name="reported_by"/>
+                        </group>
+                        <group string="Responsables ">
+                            <group >
+                                <field name="equipment_responsible" string="Técnicos"/>
+                                <field name="participant_ids" widget="many2many_tags"/>
+                            </group>
+                            <group >
+                                <field name="salesperson_id"/>
+                                <field name="equipment_biochemist"/>
+                            </group>
+                        </group>
+
+                        <group string="Detalle del Equipo">
+                            <group>
+                                <field name="equipment_cliente" string="Hospital"/>
+                                <field name="equipment_model"/>
+                                <field name="equipment_serial_number"/>
+                                <field name="equipment_area" string="Area instalación"/>
+                               
+                            </group>
+                            <group>
+                               <field name="equipment_delivery_method"/>
+                                <field name="equipment_features"/>
+                                <field name="equipment_g_fabrica" widget="badge"
+                                    decoration-success="equipment_g_fabrica == 'Vigente'"
+                                    decoration-danger="equipment_g_fabrica == 'No Vigente'"/>
+                                <field name="equipment_g_interna" widget="badge"
+                                    decoration-success="equipment_g_interna == 'Vigente'"
+                                    decoration-danger="equipment_g_interna == 'No Vigente'"/>
+                            </group>
+                        </group>
+                    <group>
+                        <group string="Prioridad">
+                            <field name="severity_id" string="Prioridad" widget="radio"/>
+                            <field name="state_id" string="Esatdo del Ticket" widget="radio"/>
+                        </group>
+                        <group string="Tipo de Caso">
+                            <field name="type_caso"/>
+                            <field name="call_type"/>
+                            <field name="form_resolucion"/>
+                        </group>
+                    </group>
+
+                    <group string="Seguimiento Helpdesk">
+                        <field name="seguimiento_ids" readonly="1" string="">
+                            <list>
+                                <field name="descripcion"/>
+                                <field name="etapa"/>
+                                <field name="create_date"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_helpdesk_problem_kanban" model="ir.ui.view">
+        <field name="name">helpdesk.problem.kanban</field>
+        <field name="model">helpdesk.problem</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state_id" class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="severity_id"/>
+                <field name="state_id"/>
+                <field name="equipment_id"/>
+                <field name="reported_by"/>
+                <field name="date_report"/>
+                <field name="participant_ids"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click o_kanban_record shadow-sm rounded 
+                            #{record.state_id.raw_value == 'Finalizado' and 'border-success' or 
+                            (record.state_id.raw_value == 'En Análisis' and 'border-warning' or 'border-secondary')}">
+                            
+                            <!-- Header con código -->
+                            <div class="p-2 text-center  rounded-top"
+                                t-attf-class="#{record.severity_id.raw_value == 'Crítica' and 'bg-danger' or 
+                                                (record.severity_id.raw_value == 'Alta' and 'bg-warning text-dark' or 
+                                                (record.severity_id.raw_value == 'Media' and 'bg-info' or 'bg-secondary'))}">
+                                <span class="fw-bold fs-6">
+                                    <field name="code"/>
+                                </span>
+                            </div>
+
+                            <!-- Detalles -->
+                           <div class="o_kanban_details p-2 bg-white">
+                                <div>
+                                    <i class="fa fa-cogs text-muted"></i>
+                                    <span class="fw-bold"> Equipo:</span>
+                                    <field name="equipment_id"/>
+                                </div>
+                                <div>
+                                    <i class="fa fa-user text-muted"></i>
+                                    <span class="fw-bold"> Cliente:</span>
+                                    <field name="equipment_cliente" string="Hospital"/>
+                                </div>
+                                <div>
+                                    <i class="fa fa-desktop text-muted"></i>
+                                    <span class="fw-bold"> Modelo:</span>
+                                    <field name="equipment_model"/>
+                                </div>
+                                <div>
+                                    <i class="fa fa-hashtag text-muted"></i>
+                                    <span class="fw-bold"> Número serial:</span>
+                                    <field name="equipment_serial_number"/>
+                                </div>
+                                <div>
+                                    <i class="fa fa-building text-muted"></i>
+                                    <span class="fw-bold"> Área:</span>
+                                    <field name="equipment_area" string="Área instalación"/>
+                                </div>
+                                <div>
+                                    <i class="fa fa-calendar text-muted"></i>
+                                    <span class="fw-bold"> Fecha:</span>
+                                    <field name="date_report"/>
+                                </div>
+                            </div>
+
+
+                            <!-- Footer con estado y avatares -->
+                            <div class="p-2 d-flex justify-between align-left bg-light border-top">
+                                <field name="participant_ids" widget="many2many_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+
+
+    <record id="view_helpdesk_problem_search" model="ir.ui.view">
+        <field name="name">helpdesk.problem.search</field>
+        <field name="model">helpdesk.problem</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Problemas">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="tickets_id"/>
+                <field name="equipment_id"/>
+                <field name="reported_by"/>
+                <field name="severity_id"/>
+                <field name="state_id"/>
+                <filter string="Abiertos" name="open" domain="[('state_id.is_closed','=',False)]"/>
+                <filter string="Cerrados" name="closed" domain="[('state_id.is_closed','=',True)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Severidad" name="group_severity" context="{'group_by': 'severity_id'}"/>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state_id'}"/>
+                    <filter string="Equipo" name="group_equipment" context="{'group_by': 'equipment_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    
+    <record id="action_helpdesk_problem" model="ir.actions.act_window">
+        <field name="name">Problemas</field>
+        <field name="res_model">helpdesk.problem</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem id="menu_helpdesk_problem_root" name="Problemas" parent="helpdesk_main_menu" action="action_helpdesk_problem"/>
+
+<!-- Gestion de problemas -->
+
+
+<!-- Gestion de problemas  severidad-->
+
+    <record id="view_helpdesk_problem_severity_tree" model="ir.ui.view">
+        <field name="name">helpdesk.problem.severity.tree</field>
+        <field name="model">helpdesk.problem.severity</field>
+        <field name="arch" type="xml">
+            <list string="Severidades">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_problem_severity_form" model="ir.ui.view">
+        <field name="name">helpdesk.problem.severity.form</field>
+        <field name="model">helpdesk.problem.severity</field>
+        <field name="arch" type="xml">
+            <form string="Severidad">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="description"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_problem_severity" model="ir.actions.act_window">
+        <field name="name">Severidades</field>
+        <field name="res_model">helpdesk.problem.severity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_helpdesk_problem_severity" name="Severidades problema" parent="helpdesk_config_menu" action="action_helpdesk_problem_severity"/>
+
+<!-- Gestion de problemas  severidad-->
+
+<!-- Gestion de problemas  Estado-->
+
+    <record id="view_helpdesk_problem_state_tree" model="ir.ui.view">
+        <field name="name">helpdesk.problem.state.tree</field>
+        <field name="model">helpdesk.problem.state</field>
+        <field name="arch" type="xml">
+            <list string="Estados">
+                <field name="name"/>
+                <field name="sequence"/>
+                <field name="is_closed"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_problem_state_form" model="ir.ui.view">
+        <field name="name">helpdesk.problem.state.form</field>
+        <field name="model">helpdesk.problem.state</field>
+        <field name="arch" type="xml">
+            <form string="Estado de Problema">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="is_closed"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_helpdesk_problem_state" model="ir.actions.act_window">
+        <field name="name">Estados</field>
+        <field name="res_model">helpdesk.problem.state</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_helpdesk_problem_state" name="Estados problema" parent="helpdesk_config_menu" action="action_helpdesk_problem_state"/>
+<!-- Gestion de problemas  Estado-->
+</odoo>

@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <template id="custom_internal_layout_mantenance" inherit_id="web.internal_layout">
+            <xpath expr="//div[@class='header']" position="replace">
+                <div class="header" style="width: 100%; height: 100px !important; margin-bottom: 0px; padding-bottom: 0px;">
+                    <div class="row mt32 mb32" id="direccion_programadas" >
+                        <div class="col-3 mw-100 mb-2 text-center" style="border: 1px solid black; padding: 10px;">
+                            <img src="/maintenance_project/static/src/img/logoqqmedical.jpg" alt="Logotipo" style="max-width: 100%; height:100px; padding: 10px;" />
+                        </div>
+                     <div class="col-6 mw-100 mb-2 text-center" style="border-bottom: 1px solid black; border-right: 1px solid black; border-top: 1px solid black; padding: 30px;">
+                            <h4>Registro</h4>
+                            <h4>Comprobante de servicio técnico</h4>
+                        </div>
+                        <div class="col-3 mw-100 mb-2" style="border: 1px solid black; padding:5px;">
+                                <table style="width: 100%; border-collapse: collapse; border: 1px solid white;">
+                                    <tr style="background-color: #d5ded1; height: 20px;">
+                                        <td><strong>Cod.: </strong>QQM-RE-SPT-11-00</td>
+                                    </tr>
+                                    <tr style="background-color: #d5ded1;  height: 20px;">
+                                        <td><strong>Rev.: </strong>00</td>
+                                    </tr>
+                                    <tr style="background-color: #d5ded1;  height: 20px;">
+                                        <td><strong>Fecha: </strong><t t-esc="doc.create_date"/></td>
+                                    </tr>
+                                    <tr style="background-color: #d5ded1;  height: 20px;">
+                                        <td><strong>Pág.: </strong>1/1</td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                        </div>
+                </div>
+            </xpath>
+            
+    </template>
+    <template id="custom_blank_page">
+        <div class="page" style="margin: 0; padding: 0;">
+        <!-- Aquí puedes agregar contenido o dejarlo vacío -->
+            <div style="height: 100%; display: flex; justify-content: center; align-items: center;">
+                <p style="font-size: 20px; color: gray;">Página en blanco</p>
+            </div>
+        </div>
+    </template>
+   
+
+    <template id="report_maintenance_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="margin-top: 0;">
+                    <t t-call="maintenance_project.custom_internal_layout_mantenance">
+                    <t t-set="doc" t-value="doc.with_context(lang=doc.user_id.partner_id.lang)"/>
+                        <div class="page">
+                            <div class="oe_structure"  style="margin: 0; padding: 0; border: none;"/>
+                                <div class="row g-0" id="informacion_equipos" >
+                                    <div class="col-6 mw-100 mb-2">
+                                        
+                                       <table style="width: 100%; border-collapse: collapse; border: 1px solid white;">
+                                            <tr style="background-color: #d5ded1;">
+                                                <td style="padding: 10px;"><strong>MARCA: </strong><t t-esc="doc.soport_equip_marca"/></td>
+                                            </tr>
+                                            <tr style="background-color: #d5ded1;">
+                                                <td style="padding: 10px;"><strong>CODIGO EQUIPO: </strong> <t t-esc="doc.soport_equipments_id.number_code"/></td>
+                                            </tr>
+                                            <tr style="background-color: #d5ded1;">
+                                                <td style="padding: 10px;"><strong>NRO DE SERIE: </strong><t t-esc="doc.soport_equipments_id.serial_number"/></td>
+                                            </tr>
+                                           
+                                        </table>
+                                    </div>
+                                    <div class="col-6 mw-100 mb-2">
+                                         <table style="width: 100%; border-collapse: collapse; border: 1px solid white;">
+                                            <tr style="background-color: #d5ded1;">
+                                                <td style="padding: 10px;"><strong>MODELO: </strong><t t-esc="doc.soport_equip_model.name"/></td>
+                                            </tr>
+                                            <tr style="background-color: #d5ded1;">
+                                                <td style="padding: 10px;"><strong>INSTITUCIÓN: </strong> <t t-esc="doc.soport_equip_Cliente.name"/></td>
+                                            </tr>
+                                            <tr style="background-color: #d5ded1;">
+                                                <td style="padding: 10px;"><strong>FECHA: </strong><t t-esc="doc.create_date"/></td>
+                                            </tr>
+                                           
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="row g-0" id="direccion_programadas" style="border: 1px solid black; padding: 10px;">
+                                    <div class="col-4 mw-100 mb-2">
+                                            <p style="margin: 0;"><strong>Oficina central</strong></p>
+                                            <p style="margin: 0;">Santa Cruz Av. Japon 3cer Anillo Ext. esq</p>
+                                            <p style="margin: 0;">C/Cnl. Tomas de Aguilera N° 3305</p>
+                                            <p style="margin: 0;">Telf: 3640400</p>
+                                            <p style="margin: 0;"><strong></strong></p>
+                                    </div>
+                                    <div class="col-2 mw-100 mb-2">
+                                        <img src="/maintenance_project/static/src/img/qr-qq.jpg" alt="Logotipo" style="max-width: 150px; height: 100px;" />
+                                    </div>
+                                    <div class="col-6 mw-100 mb-2">
+                                        <strong>Visita programada</strong>
+                                        <div class="row">
+                                            <div class="col-4" style="background-color: #d5ded1;">
+                                                Sí
+                                                <t t-if="doc.is_programed"><i class="fa fa-check"></i></t>
+                                            </div>
+                                            <div class="col-4" style="background-color: #d5ded1;">
+                                                No
+                                                <t t-if="not doc.is_programed"><i class="fa fa-check"></i></t>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12" style="background-color: #d5ded1;">Dr(a).: <span t-field="doc.contacto_secundario"></span></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12" style="background-color: #d5ded1;">Cel.: <span t-field="doc.contacto_secundario.phone"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="border-top: 1px solid black; border-right: 1px solid black; border-left: 1px solid black; height: 250px;">
+                                    <div class="col-auto mw-100 mb-2 text-center">
+                                        <div style="background-color: #97d932; color: white; padding: 5px;">
+                                            <strong>INFORME TECNICO</strong>
+                                        </div>
+                                        <div style="padding: 10px;">
+                                            <p class="m-0" t-field="doc.informe_tecnico" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-0" id="observation" style="border: 1px solid black; height: 250px; padding:1px;">
+                                    <div class="col-auto mw-100 mb-2 text-center">
+                                        <div style="background-color: #97d932; color: white; padding: 5px;">
+                                            <strong>OBSERVACIONES</strong>
+                                        </div>
+                                        <div style="padding: 10px;">
+                                            <p class="m-0" t-field="doc.observation" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-0" id="cantidad_descripcion" style="height: 130px;">
+                                    <div class="col-4 text-center" style="border-left: 1px solid black; border-right: 1px solid black; padding: 0; margin: 0;">
+                                        <div style="background-color: #97d932; color: white; padding: 5px;">
+                                        
+                                            <strong>CANTIDAD</strong>
+                                        </div>
+                                        <t t-foreach="doc.custom_repuesto_mantennace" t-as="repuesto">
+                                            <p class="m-0" t-if="repuesto.quantity"></p>
+                                        </t>
+                                    </div>
+                                    <div class="col-4 text-center" style="border-right: 1px solid black; padding: 0; margin: 0;">
+                                        <div style="background-color: #97d932; color: white; padding: 5px;">
+                                            <strong>DESCRIPCION</strong>
+                                        </div>
+                                        <t t-foreach="doc.custom_repuesto_mantennace" t-as="repuesto">
+                                            <p class="m-0" t-if="repuesto.repuesto_id.name"></p>
+                                        </t>
+                                    </div>
+                                    <div class="col-4 text-center" style="border-right: 1px solid black; padding: 0; margin: 0;">
+                                        <div style="background-color: #97d932; color: white; padding: 5px;">
+                                            <strong>CODIGO</strong>
+                                        </div>
+                                        <t t-foreach="doc.custom_repuesto_mantennace" t-as="repuesto">
+                                            <p class="m-0" t-if="repuesto.repuesto_id.default_code"></p>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <div class="row g-0" id="tecnicos" style="height: 100px; display: flex;">
+                                   <div class="col-6 text-center" style="border: 1px solid black; ">
+                                        <div style="background-color: #97d932; color: white;">
+                                            <strong>TÉCNICO</strong>
+                                        </div>
+                                        <p class="m-0">Firma del Tecnico:................................</p>
+                                        <p class="m-0">Aclaración:................................ </p>
+                                    </div>
+                                    <div class="col-6 text-center" style="border: 1px solid black;border-left: none;">
+                                        <div style="background-color: #97d932; color: white;">
+                                            <strong>CLIENTE</strong>
+                                        </div>
+                                        <p class="m-0">Firma aceptación Cliente:................................</p>
+                                        <p class="m-0">Aclaración:................................ </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div  style="padding:10px;">
+                                <p style="margin: 0; font-size: 12px;">SUC. LA PAZ: Calle Gozalves edificio Saturno piso 3 Nro. 301 SUC. CBBA: Plazuela Marquez Nro 39 *Telf.:(591)4664478</p>
+                                <p style="margin: 0; font-size: 12px;">SUC. Sucre: Calle La Paz Nro, 425, a media cuadra de la calle Bolivar</p>
+                        </div>
+                        <t t-if="doc.guia_planes_equipos">
+                            <t t-esc="doc.with_context(page='2')"/>
+                                <div class="page" style="margin-top: 0;">
+                                    <t t-set="doc" t-value="doc.with_context(lang=doc.user_id.partner_id.lang)"/>
+                                        <div class="page">
+                                            <div class="row g-0">
+                                                <div class="col-12">
+                                                
+                                                        <table style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+                                                            <tr>
+                                                                <th>Tareas</th>
+                                                                <th>Fr</th>
+                                                                <th>Ene</th>
+                                                                <th>Feb</th>
+                                                                <th>Mar</th>
+                                                                <th>Abr</th>
+                                                                <th>May</th>
+                                                                <th>Jun</th>
+                                                                <th>Jul</th>
+                                                                <th>Ago</th>
+                                                                <th>Sep</th>
+                                                                <th>Oct</th>
+                                                                <th>Nov</th>
+                                                                <th>Dic</th>
+                                                            </tr>
+                                                            <t t-foreach="doc.guia_planes_equipos" t-as="plan">
+                                                                <tr>
+                                                                    <td style="padding: 10px;"><t t-esc="plan.tarea_id.name"/></td>
+                                                                    <td style="padding: 10px;"><t t-esc="plan.frecuencia"/></td>
+                                                                    
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_1 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_1 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_2 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_2 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_3 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_3 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_4 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_4 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_5 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_5 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_6 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_6 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_7 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_7 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_8 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_8 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_9 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_9 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_10 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_10 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_11 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_11 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                    <td style="padding: 10px;">
+                                                                        <t t-if="plan.mes_12 == 'completado'">
+                                                                            <i class="fa fa-check" style="color: #30920c;"></i>
+                                                                        </t>
+                                                                        <t t-elif="plan.mes_12 == 'programado'">
+                                                                            <i class="fa fa-times" style="color: #ff1900;"></i>
+                                                                        </t>
+                                                                    </td>
+                                                                </tr>
+                                                            </t>
+                                                        </table>
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                        
+                    </t>
+                    </t>
+                        </div>
+                    </t>        
+                </t>
+    </template>
+
+</odoo>
+
+

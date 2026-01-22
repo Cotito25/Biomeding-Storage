@@ -1,0 +1,30 @@
+<odoo>
+<!-- ********************************Menus Gestión de equipos*******************************************************-->
+    <menuitem id="menu_custom_equipment_equipment" name="Gestión de equipos" action="action_custom_equipment_equipment" sequence="10"/>
+    
+    <menuitem id="menu_configuraciones_equiopments"
+                name="Configuraciones"
+                sequence="20"
+                parent="menu_custom_equipment_equipment"/>
+        <menuitem id="menu_configuraciones_modelos"
+                name="Modelos"
+                parent="menu_configuraciones_equiopments"
+                action="action_model_equipment_type"
+                sequence="10"/>
+        <menuitem id="menu_configuraciones_categorias"
+                name="Categorías"
+                parent="menu_configuraciones_equiopments"
+                action="action_custom_equipments_categoria"
+                sequence="20"/>
+        <menuitem id="menu_configuraciones_ciudades"
+                name="Ciudades"
+                parent="menu_configuraciones_equiopments"
+                action="action_custom_equipments_ciudades"
+                sequence="30"/>
+ 
+
+
+<!-- ********************************Fin Gestión de equipos*******************************************************-->
+
+
+</odoo>

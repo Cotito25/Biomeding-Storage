@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sh_all_in_one_helpdesk.TicketDashboard">
+        <div class="o_ticket_dashboard" t-ref="root">
+            <div class="container-fluid">
+                <!-- Filtros -->
+                <div class="row mb-3">
+                    <!-- Team Leader Filter -->
+                    <div class="col-md-3" t-if="showLeaderDiv">
+                        <select 
+                            class="form-select" 
+                            t-on-change="onTeamLeaderChange">
+                            <option value="0">Team Leader</option>
+                            <t t-foreach="state.teamLeaders" t-as="leader" t-key="leader.id">
+                                <option 
+                                    t-att-value="leader.id"
+                                    t-att-selected="state.selectedTeamLeader === leader.id">
+                                    <t t-esc="leader.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Team Filter -->
+                    <div class="col-md-3" t-if="showTeamDiv">
+                        <select 
+                            class="form-select" 
+                            t-on-change="onTeamChange">
+                            <option value="0">Team</option>
+                            <t t-foreach="state.teams" t-as="team" t-key="team.id">
+                                <option 
+                                    t-att-value="team.id"
+                                    t-att-selected="state.selectedTeam === team.id">
+                                    <t t-esc="team.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Assign User Filter -->
+                    <div class="col-md-3" t-if="showAssignUserDiv">
+                        <select 
+                            class="form-select" 
+                            t-on-change="onAssignUserChange">
+                            <option value="0">Assign User</option>
+                            <t t-foreach="state.assignUsers" t-as="user" t-key="user.id">
+                                <option 
+                                    t-att-value="user.id"
+                                    t-att-selected="state.selectedAssignUser === user.id">
+                                    <t t-esc="user.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <!-- Days Filter -->
+                    <div class="col-md-3">
+                        <select 
+                            class="form-select" 
+                            t-on-change="onDaysFilterChange"
+                            t-model="state.daysFilter">
+                            <option value="today">Today</option>
+                            <option value="yesterday">Yesterday</option>
+                            <option value="this_week">This Week</option>
+                            <option value="last_week">Last Week</option>
+                            <option value="this_month">This Month</option>
+                            <option value="last_month">Last Month</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Custom Date Range -->
+                <div class="row mb-3" t-if="state.showCustomDates">
+                    <div class="col-md-6">
+                        <input 
+                            type="date" 
+                            class="form-control" 
+                            placeholder="Start Date"
+                            t-model="state.startDate"
+                            t-on-change="onStartDateChange"/>
+                    </div>
+                    <div class="col-md-6">
+                        <input 
+                            type="date" 
+                            class="form-control" 
+                            placeholder="End Date"
+                            t-model="state.endDate"
+                            t-on-change="onEndDateChange"/>
+                    </div>
+                </div>
+
+                <!-- Ticket Count Cards -->
+                <div class="row mb-4" id="js_ticket_count_div">
+                    <t t-out="state.ticketCountData"/>
+                </div>
+
+                <!-- Ticket Table -->
+                <div class="row" id="js_ticket_tbl_div">
+                    <t t-out="state.ticketTableData"/>
+                </div>
+            </div>
+
+            <!-- WhatsApp Modal -->
+            <div t-if="state.showWhatsappModal" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Send WhatsApp Message</h5>
+                            <button type="button" class="btn-close" t-on-click="closeWhatsappModal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Partner</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="ticket_partner_id"
+                                    t-att-value="state.selectedPartnerId"
+                                    readonly="readonly"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Mobile Number</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="partner_mobile_no"
+                                    t-model="state.selectedMobile"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea 
+                                    class="form-control" 
+                                    id="whatsapp_message"
+                                    rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" t-on-click="closeWhatsappModal">Close</button>
+                            <button type="button" class="btn btn-primary" t-on-click="onSendWhatsapp">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

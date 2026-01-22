@@ -1,0 +1,141 @@
+<!-- data/groups.xml -->
+<odoo>
+    <record id="group_equipment_management_category" model="ir.module.category">
+        <field name="name">Gestión de  Equipos</field>
+       <field name="sequence">60</field>
+    </record>
+
+    <record id="group_gestion_equipments_admin_permissions" model="res.groups">
+        <field name="name">Administrador Equipos</field>
+        <field name="category_id" ref="group_equipment_management_category"/>
+    </record>
+
+    <record id="access_equipment_management" model="ir.model.access">
+        <field name="name">access_equipment_management</field>
+        <field name="model_id" ref="model_custom_equipment_equipment"/>
+        <field name="group_id" ref="group_gestion_equipments_admin_permissions"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- Acceso al modelo de Categorías de Equipos -->
+    <record id="access_equipment_category_management" model="ir.model.access">
+        <field name="name">access_equipment_category_management</field>
+        <field name="model_id" ref="model_custom_equipment_category"/>
+        <field name="group_id" ref="group_gestion_equipments_admin_permissions"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+
+  
+
+    <!-- Acceso al modelo de Equipos (modelo relacionado) -->
+    <record id="custom_equipment_heldesk.access_equipment_model" model="ir.model.access">
+        <field name="name">access_equipment_model</field>
+        <field name="model_id" ref="custom_equipment_heldesk.model_equipment_model"/>
+        <field name="group_id" ref="group_gestion_equipments_admin_permissions"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+     <!-- Acceso al modelo de Equipos-Repuesto-->
+    <record id="custom_equipment_heldesk.access_custom_equipment_repuesto" model="ir.model.access">
+        <field name="name">access_custom_equipment_repuesto</field>
+        <field name="model_id" ref="custom_equipment_heldesk.model_custom_equipment_repuesto"/>
+        <field name="group_id" ref="group_gestion_equipments_admin_permissions"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+     <!-- Acceso al modelo de MAntenimeinto Plan-->
+    <record id="custom_equipment_heldesk.access_mantenimiento_plan" model="ir.model.access">
+        <field name="name">access_mantenimiento_plan</field>
+        <field name="model_id" ref="custom_equipment_heldesk.model_mantenimiento_plan"/>
+        <field name="group_id" ref="group_gestion_equipments_admin_permissions"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- Acceso al modelo de Ciudad -->
+    <record id="access_city" model="ir.model.access">
+        <field name="name">access_city</field>
+        <field name="model_id" ref="model_custom_equipment_city"/>
+        <field name="group_id" ref="group_gestion_equipments_admin_permissions"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- Acceso al modelo de Historial de Equipos y Clientes -->
+    <record id="access_equipment_client_history" model="ir.model.access">
+        <field name="name">access_equipment_client_history</field>
+        <field name="model_id" ref="model_equipment_client_history"/>
+        <field name="group_id" ref="group_gestion_equipments_admin_permissions"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+
+
+
+    
+
+
+
+    <record id="group_gestion_equipments_users_group_permissions" model="res.groups">
+        <field name="name">Usuario Equipos</field>
+        <field name="category_id" ref="group_equipment_management_category"/>
+    </record>
+
+
+
+    <!-- Equipos -->
+    <record id="rule_custom_equipment_company" model="ir.rule">
+        <field name="name">Custom Equipment multi-company</field>
+        <field name="model_id" ref="model_custom_equipment_equipment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Categorías -->
+    <record id="rule_custom_equipment_category_company" model="ir.rule">
+        <field name="name">Custom Equipment Category multi-company</field>
+        <field name="model_id" ref="model_custom_equipment_category"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Repuestos -->
+    <record id="rule_custom_equipment_repuesto_company" model="ir.rule">
+        <field name="name">Custom Equipment Repuesto multi-company</field>
+        <field name="model_id" ref="model_custom_equipment_repuesto"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Planes de mantenimiento -->
+    <record id="rule_mantenimiento_plan_company" model="ir.rule">
+            <field name="name">Mantenimiento Plan multi-company</field>
+            <field name="model_id" ref="model_mantenimiento_plan"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+    
+
+</odoo>
+

@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report_online" model="ir.actions.report">
+        <field name="name">Helpdesk Tickets</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sh_all_in_one_helpdesk.report_helpdesk_ticket_document</field>
+        <field name="attachment">"maintenance_report_%s.pdf" % (object.id)</field>
+    </record>
+
+    <record id="sh_helpdesk_ticket_form_view" model="ir.ui.view">
+        <field name="name">sh.helpdesk.ticket.form.view</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Ticket">
+                <header>
+                    <button name="action_approve" type="object" string="Aprobar" class="oe_highlight" invisible="cancel_stage_boolean == True or done_stage_boolean == True or closed_stage_boolean == True"/>
+                    <!-- <button name="action_reply" type="object" string="Responder" class="oe_highlight" /> -->
+                    <!-- <button name="action_send_whatsapp" type="object" string="Enviar por Whatsapp" class="oe_highlight" /> -->
+                    <button name="action_done" type="object" string="Ticket Resuelto" class="oe_highlight" invisible="done_button_boolean == False" />
+                    <button name="action_closed" type="object" string="Cerrar Ticket" class="oe_highlight" invisible="done_stage_boolean == False"/>
+                    <button name="action_cancel" type="object" string="Cancelar Ticket" class="oe_highlight" invisible="cancel_button_boolean == False" />
+                    <button name="action_open" type="object" string="Re-Abrir Ticket" class="oe_highlight" invisible="open_boolean == False" />
+                    <!-- <button name="preview_ticket" type="object" string="Ver" />  -->
+                    <field name="stage_id" widget="statusbar" />
+                    <button name="%(action_report_online)d"
+                                    type="action"
+                                    string="Generar Reporte"
+                                    class="btn-primary"
+                                    icon="fa-print"
+                                    invisible="form_resolucion != 'Remota'"
+                    
+                                />
+                    <button name="action_escalar_a_problema"
+                        type="object"
+                        string="Escalar a Problema"
+                        class="btn-success"
+                        confirm="¿Desea escalar este ticket a un Problema?" />
+
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <widget name="web_ribbon" text="Archived" bg_color="bg-danger" invisible="active == True" />
+                    </div>
+                   
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                            <field name="enable_manual_add_timesheet" invisible="1"/>
+                            <field name="active" invisible="1" />
+                            <field name="category_bool" invisible="1" />
+                            <field name="sub_category_bool" invisible="1" />
+                            <field name="rating_bool" invisible="1" />
+                            <field name="sh_status_boolean" invisible="1" />
+                            <field name="done_stage_boolean" invisible="1" />
+                            <field name="cancel_stage_boolean" invisible="1" />
+                            <field name="closed_stage_boolean" invisible="1" />
+                            <field name="ticket_from_website" invisible="1" />
+                            <field name="ticket_from_portal" invisible="1" />
+                            <field name="reopen_stage_boolean" invisible="1" />
+                            <field name="cancel_button_boolean" invisible="1" />
+                            <field name="done_button_boolean" invisible="1" />
+                            <field name="open_boolean" invisible="1" />
+                            <field name="sh_days_to_reach" invisible="1" />
+                            <field name="sh_days_to_late" invisible="1" />
+                            <field name="portal_ticket_url_wp" invisible="1" />
+                            <field name="sh_ticket_report_url" invisible="1" />
+                        </h1>
+                        <h1>
+                            <field name="email_subject" placeholder="Descripción del caso...." required="1" />
+                        </h1>
+                        <field name="sh_sla_status_ids" widget="many2many_tags" options="{'color_field': 'color'}" readonly="1" force_save="1" groups="sh_all_in_one_helpdesk.group_helpdesk_sla_policy" />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="state" 
+                                string="Respuesta del cliente" 
+                                />
+                            <field name="equipment_id" string="Analizador" required="1" />
+                            <field name="equipment_model" string="Modelo del equipo" readonly="1"/>
+                            <field name="equipment_area" string="Categoría del equipo" readonly="1"/>
+                            <field name="equipment_responsible" string="Técnico responsable" readonly="1"/>
+                            <field name="equipment_biochemist" string="Aplicacionista responsable" readonly="1"/>
+                            <field name="equipment_features" string="Condición del equipo" readonly="1"/>
+                            <field name="equipment_installation_area" string="Área de instalación" readonly="1"/>
+                            <field name="partner_id" string="Cliente" readonly="1" invisible="1"/>
+                            <field name="equipment_cliente" string="Cliente" readonly="1"/>
+                            <field name="person_name" string="Contacto" readonly="1"/>
+                            <field name="email" readonly="1" />
+                            <field name="mobile_no" readonly="1"/>
+                            <field name="sh_display_multi_user" invisible="1" />
+                            <field name="sh_display_product" invisible="1" />
+                            <field name="company_id" groups="base.group_multi_company" readonly="1" invisible="1"  />
+                            <field name="state" invisible="1"/>
+                            <field name="ticket_allocated" invisible="1" />
+                            <field name="team_head" invisible="1" readonly="1" force_save="1" groups="sh_all_in_one_helpdesk.helpdesk_group_team_leader,sh_all_in_one_helpdesk.helpdesk_group_manager" />
+                            <field name="sh_user_ids_domain" invisible="1" />
+                            <field name="subject_id" invisible="1"/>
+                            <field name="equipment_g_fabrica"
+                                string="Garantía por fábrica"
+                                readonly="1"
+                                widget="badge"
+                                decoration-success="equipment_g_fabrica == 'Vigente'"
+                                decoration-danger="equipment_g_fabrica == 'No Vigente'" />
+
+                            
+                            <field name="create_date" string="Create Date" invisible="1" />
+                            <field name="write_date" string="Last Update Date" invisible="1" />
+                            <field name="sub_category_id_domain" invisible="1"/>
+                            <field name="category_id"  invisible="category_bool == False" />
+                            <field name="sub_category_id" domain="sub_category_id_domain"  invisible="sub_category_bool == False" />
+                        </group>
+                        <group>
+                           <field name="team_id" string="Equipo de soporte" groups="sh_all_in_one_helpdesk.group_soporte_callcenter"/>
+                            <field name="user_id" string="Técnico asignado" domain="sh_user_ids_domain" required="1" groups="sh_all_in_one_helpdesk.group_soporte_callcenter"/>
+                            <label for="contact_solictud"/>
+                            <div class="o_row">
+                                <field name="contact_solictud"/>
+                                <button name="action_crear_contacto_solicitante"
+                                        type="object"
+                                        class="oe_edit_only btn-sm btn-link mb4 fa fa-plus"
+                                        aria-label="Crear nuevo contacto"
+                                        title="Agregar contacto"
+                                        context="{'default_parent_id': partner_id, 'default_type': 'contact'}"/>
+                            </div>
+                            <field name="sh_user_ids"  widget="many2many_tags" invisible="sh_display_multi_user == False" string="Técnicos asignados" groups="sh_all_in_one_helpdesk.group_soporte_callcenter"/>
+                            <field name="sh_due_date" invisible="1"/>
+                            <field name="replied_date" invisible="1" />
+                            <field name="call_type"/>
+                            <field name="ticket_type" string="Tipo de Ticket"/>
+                            <field name="form_resolucion" string="Forma Resolución"/>
+                            <field name="date_report" string="Fecha de reporte" required="1"/>
+                            <field name="type_caso" string="Tipo de caso"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="sh_status" invisible="1" />
+                            <field name="sh_sla_deadline" invisible="sh_sla_deadline == False" groups="sh_all_in_one_helpdesk.group_helpdesk_sla_policy" />
+                            <field name="sh_sla_policy_ids" widget="many2many_tags" force_save="1" invisible="1" />
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" />
+                            <field name="priority" invisible="1" />
+                            <!-- <field name="sh_ticket_alarm_ids" widget="many2many_tags" groups="sh_all_in_one_helpdesk.group_helpdesk_alarm" /> -->
+                            <field name="equipment_g_interna"
+                                string="Garantía interna"
+                                readonly="1"
+                                widget="badge"
+                                decoration-success="equipment_g_interna == 'Vigente'"
+                                decoration-danger="equipment_g_interna == 'No Vigente'" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripciones" >
+                            <field name="seguimiento_ids">
+                                 <list editable="bottom">
+                                    <field name="create_date" string="Fecha de creación" readonly="1" style="width:15%"/>
+                                    <field name="etapa" string="Etapa" readonly="1" style="width:15%"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Soporte Remoto"  invisible="form_resolucion != 'Remota'">
+                            <group>
+                                <field name="description" string="Descripción del problema"/>
+                            </group>
+                            <group>
+                                <field name="solucion" />
+                            </group>
+                            <group>
+                                <field name="recom_observ" />
+                            </group>
+                        </page>
+                        
+                        <page string="Mantenimientos">
+                                <field name="custom_maintennace_equipments" nolabel="1" readonly="1"  />
+                        </page>
+
+                        <page string="Repuestos">
+                                <button name="action_open_repuesto_form"
+                                    type="object"
+                                    string="Agregar Repuesto"
+                                    class="oe_highlight"/>
+                                <field name="custom_repuesto" nolabel="1" readonly="1" />
+                        </page>
+
+                        <page string="Guía de mantenimiento">
+                                <field name="custom_guia_mant" nolabel="1" readonly="1" />
+                        </page>
+                         
+                        <page string="Attachments">
+                                <field name="attachment_ids" nolabel="1" context="{'default_res_model': 'sh.helpdesk.ticket','default_res_id': id}"></field>
+                        </page>
+
+                        <page string="Customer Rating" invisible="rating_bool == False" groups="sh_all_in_one_helpdesk.helpdesk_group_team_leader,sh_all_in_one_helpdesk.helpdesk_group_manager">
+                            <group>
+                                <field name="priority_new" widget="priority" />
+                                <field name="customer_comment" />
+                            </group>
+                        </page>
+
+                        <page string="Other Information">
+                            <group>
+                                <group string="Ticket Closed Information">
+                                    <field name="close_date" />
+                                    <field name="close_by" />
+                                    <field name="comment" string="Closed Comment" />
+                                </group>
+                                <group string="Ticket Cancelled Information">
+                                    <field name="cancel_date" />
+                                    <field name="cancel_by" />
+                                    <field name="cancel_reason" />
+                                    <field name="form_url" invisible="1" />
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Contacto Solicitante">
+                <sheet>
+                    <group>
+                        <field name="parent_id" string="Hospital relacionado" readonly="1"/>
+                        <field name="name" string="Nombre del contacto solicitante"/>
+                        <field name="email" string="Correo Electrónico"/>
+                        <field name="phone" string="Teléfono"/>
+                        <field name="duplicated_bank_account_partners_count" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sh_helpdesk_ticket_tree_view" model="ir.ui.view">
+        <field name="name">sh.helpdesk.ticket.tree.view</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Ticket" multi_edit="1">
+                <field name="name" />
+                <field name="partner_id" string="Cliente"/>
+                <field name="create_date" string="Create Date" />
+                <field name="write_date" string="Last Update Date" />
+                <field name="ticket_type" />
+                <field name="equipment_id" />
+                <field name="equipment_model" />
+                <field name="equipment_serial_number" />
+                <field name="call_type" />
+                <field name="form_resolucion" />
+                <field name="user_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="sh_helpdesk_ticket_search_view" model="ir.ui.view">
+        <field name="name">sh.helpdesk.ticket.search.view</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Helpdesk Ticket Search">
+                <field name="name" string="Ticket" filter_domain="['|', '|', '|','|', '|', '|', '|',('name', 'ilike', self), ('sh_user_ids.name', 'ilike', self),('user_id.name', 'ilike', self),('email','ilike',self),('mobile_no','ilike',self),('partner_id.name','ilike',self),('email_subject','ilike',self),('equipment_id.serial_number','ilike',self)]" />
+                <field name="create_date" string="Fecha de Creación"/>
+                <field name="write_date" />
+                <field name="partner_id" string="Usuario"/>
+                <field name="ticket_type" string="Tipo de Ticket"/>
+                <field name="team_id" string="Equipos de Soporte"/>
+                <field name="team_head" string="Jefe de grupo"/>
+                <field name="user_id" string="Usuario asignado"/>
+                <field name="subject_id" />
+                <field name="category_id" />
+                <field name="sub_category_id" />
+                <field name="stage_id" string="Etapas"/>
+                <field name="tag_ids" string="Etiquetas"/>
+                <separator />
+                <filter string="My Ticket" name="assigned_to_me" domain="[('create_uid', '=', uid)]" />
+                <separator />
+                    <filter string="Completed Tickets" name="complete_ticket" domain="[('done_stage_boolean', '=', True)]" />
+                    <filter string="Cancelled Tickets" name="cancel_ticket" domain="[('cancel_stage_boolean', '=', True)]" />
+                    <filter string="Archived" name="archived" domain="[('active', '=', False)]" />
+                <separator />
+                <!-- <filter string="Upcoming SLA Failed" name="upcoming" domain="[('sh_sla_deadline','!=',False),('sh_sla_deadline', '&lt;=', (datetime.date.today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]" groups="sh_all_in_one_helpdesk.group_helpdesk_sla_policy" /> -->
+                <filter string="SLA Failed" name="sla_failed" domain="[('sh_status','=','sla_failed')]" groups="sh_all_in_one_helpdesk.group_helpdesk_sla_policy" />
+                <filter string="SLA Passed" name="sla_passed" domain="[('sh_status','=','sla_passed')]" groups="sh_all_in_one_helpdesk.group_helpdesk_sla_policy" />
+                <filter string="SLA Partially Passed" name="sh_partially_passed" domain="[('sh_status','=','sh_partially_passed')]" groups="sh_all_in_one_helpdesk.group_helpdesk_sla_policy" />
+                <group expand="0" string="Group By">
+                    <filter string="Created By" name="user" context="{'group_by':'create_uid'}" />
+                    <filter string="Ticket Type" name="ticket_type" context="{'group_by':'ticket_type'}" />
+                    <filter string="Forma Resolucion" name="form_resolucion" context="{'group_by':'form_resolucion'}" />
+                    <filter string="Tipo de llamada" name="call_type" context="{'group_by':'call_type'}" />
+                    <filter string="Equipos" name="equipment_id" context="{'group_by':'equipment_id'}" />
+                    <filter string="Modelo de equipo" name="equipment_model" context="{'group_by':'equipment_model'}" />
+                    <filter string="Tipo de llamada" name="call_type" context="{'group_by':'call_type'}" />
+                    <filter string="Team/Equipos" name="team_i" context="{'group_by':'team_id'}" />
+                    <filter string="Fecha Reporte" name="date_report" context="{'group_by':'date_report'}" />
+                    <filter string="Tipo de caso" name="type_caso" context="{'group_by':'type_caso'}" />
+                    <filter name="partner_id" string="Cliente" context="{'group_by':'partner_id'}" />
+                    <filter name="user_id" string="Assigned User" context="{'group_by':'user_id'}" />
+                    <filter name="subject" string="Subject" context="{'group_by':'subject_id'}" />
+                    <filter name="priority" string="Priority" context="{'group_by':'priority'}" />
+                    <filter name="state" string="Reply Status" context="{'group_by':'state'}" />
+                </group>
+                <searchpanel>
+                    <field name="company_id" icon="fa-building" />
+                    <field name="state" icon="fa-folder" />
+                    <field name="stage_id" icon="fa-folder" />
+                    <field name="ticket_type" icon="fa-folder" />
+                    <field name="team_id" icon="fa-user-plus" />
+                    <field name="partner_id" icon="fa-users" />
+                    <field name="subject_id" icon="fa-book" />
+                    <field name="category_id" icon="fa-list" />
+                    <field name="sub_category_id" icon="fa-list-alt" />
+                    <field name="priority" icon="fa-level-up" />
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sh_helpdesk_ticket_kanban">
+        <field name="name">sh.helpdesk.ticket.kanban</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id"  class="o_kanban_small_column o_opportunity_kanban"  examples="sh_all_in_one_helpdesk" sample="1">
+                <field name="name" />
+                <field name="color" />
+                <field name="priority" />
+                <field name="stage_id" />
+                <field name="user_id" />
+                <field name="tag_ids" />
+                <field name="email_subject" />
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{kanban_color(record.color.raw_value)} oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div>
+                                    <strong>
+                                        <field name="name" />
+                                        <t t-if="record.priority.value">
+                                            :
+                                            <field name="priority" />
+                                        </t>
+                                    </strong>
+                                </div>
+                               
+                                <div>
+                                    <t t-if="record.email_subject.value">
+                                        <span t-att-title="record.email_subject.value" style="overflow: hidden;text-overflow: ellipsis;display:block;-webkit-line-clamp: 1;-webkit-box-orient: vertical;">
+                                            <field name="email_subject" />
+                                        </span>
+                                    </t>
+                                </div>
+                                <div>
+                                    <strong>
+                                        <field name="partner_id" />
+                                    </strong>
+                                </div>
+                                <div>
+                                    <strong>
+                                        <field name="equipment_id"  />
+                                    </strong>
+                                </div>
+                                <div>
+                                    <strong>
+                                        <field name="equipment_model"  />-  <field name="equipment_area"  />
+                                    </strong>
+                                </div>
+                                
+                                <div>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" />
+                                </div>
+                                <div>
+                                    <field name="is_llamada_cliente"   invisible="1"/>
+                                    <field name="state"
+                                        string="Respuesta del cliente"
+                                        widget="badge"
+                                        invisible="is_llamada_cliente == False"
+                                        decoration-danger="state == 'staff_replied'"
+                                        decoration-success="state == 'customer_replied'" />
+                                </div>
+                                <div>
+                                    <field name="create_date" />
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_right">
+                                        <img t-att-src="kanban_image('res.users', 'image_1920', record.user_id.raw_value)" t-att-title="record.user_id.value" t-att-alt="record.user_id.value" width="24" height="24" class="oe_kanban_avatar" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="sh_helpdesk_ticket_calendar" model="ir.ui.view">
+        <field name="name">sh.helpdesk.ticket.calendar</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <calendar string="Tickets" date_start="create_date" color="user_id">
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="stage_id" />
+            </calendar>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sh_helpdesk_ticket_pivot">
+        <field name="name">sh.helpdesk.ticket.pivot</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <pivot string="Tickets" disable_linking="True">
+                <field name="create_date" interval="month" type="row" />
+                <field name="stage_id" type="col" />
+                <field name="partner_id" type="row" />
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sh_helpdesk_ticket_graph">
+        <field name="name">sh.helpdesk.ticket.graph</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <graph string="Tickets">
+                <field name="stage_id" type="col" />
+                <field name="user_id" type="row" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="sh_helpdesk_ticket_action_general" model="ir.actions.act_window">
+        <field name="name">Helpdesk Tickets</field>
+        <field name="res_model">sh.helpdesk.ticket</field>
+        <field name="view_mode">kanban,list,form,pivot,graph,calendar,activity</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Create a New Ticket</p>
+        </field>
+    </record>
+
+    <record id="sh_helpdesk_ticket_action_user_id" model="ir.actions.act_window">
+        <field name="name">Mis Tickets</field>
+        <field name="res_model">sh.helpdesk.ticket</field>
+        <field name="view_mode">kanban,list,form,pivot,graph,calendar,activity</field>
+        <field name="domain">[('user_id', '=', uid)]</field> 
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Create a New Ticket</p>
+        </field>
+    </record>
+
+    <menuitem id="sh_helpdesk_tickets_menu" name="Tickets" parent="sh_all_in_one_helpdesk.helpdesk_main_menu" sequence="2" action="sh_helpdesk_ticket_action_general" />
+    <menuitem id="sh_helpdesk_tickets_menu_user_id" name=" Mis Tickets" parent="sh_all_in_one_helpdesk.helpdesk_main_menu" sequence="3" action="sh_helpdesk_ticket_action_user_id" />
+    
+    
+    <record model="ir.ui.view" id="sh_helpdesk_ticket_sla_pivot">
+        <field name="name">sh.helpdesk.ticket</field>
+        <field name="model">sh.helpdesk.ticket</field>
+        <field name="arch" type="xml">
+            <pivot string="Helpdesk SLA Analysis" disable_linking="True" sample="1">
+                <field name="team_id" type="row" />
+                <field name="stage_id" type="row" />
+                <field name="create_date" interval="month" type="col" />
+                <field name="sh_status" type="col" />
+                <field name="sh_days_to_reach" type="measure" />
+                <field name="sh_days_to_late" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sh_helpdesk_ticket_sla_action" model="ir.actions.act_window">
+        <field name="name">Helpdesk SLA Analysis</field>
+        <field name="res_model">sh.helpdesk.ticket</field>
+        <field name="view_mode">pivot</field>
+    </record>
+
+    <menuitem id="menu_helpdesk_sla_analysis" name="Helpdesk SLA Analysis" parent="sh_all_in_one_helpdesk.helpdesk_reporting_menu" action="sh_helpdesk_ticket_sla_action" groups="sh_all_in_one_helpdesk.group_helpdesk_sla_policy" />
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_project_kanban" model="ir.ui.view">
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban" />
+        <field name="arch" type="xml">
+            <!-- En Odoo 18, agregamos los campos directamente en el kanban -->
+            <xpath expr="//kanban" position="inside">
+                <field
+                    name="equipment_count"
+                    groups="maintenance.group_equipment_manager"
+                />
+                <field
+                    name="maintenance_request_count"
+                    groups="maintenance.group_equipment_manager"
+                />
+            </xpath>
+            
+            <!-- Los botones/boxes se mantienen igual -->
+            <xpath expr="//div[hasclass('o_project_kanban_boxes')]" position="inside">
+                
+                <a    class="o_project_kanban_box"
+                    name="action_view_equipment_ids"
+                    type="object"
+                    groups="maintenance.group_equipment_manager"
+                >
+                    <div>
+                        <span class="o_value">
+                            <t t-esc="record.equipment_count.value" />
+                        </span>
+                        <span class="o_label">Equipments</span>
+                    </div>
+                </a>
+                <a
+                    class="o_project_kanban_box"
+                    name="action_view_maintenance_request_ids"
+                    type="object"
+                    groups="maintenance.group_equipment_manager"
+                >
+                    <div>
+                        <span class="o_value">
+                            <t t-esc="record.maintenance_request_count.value" />
+                        </span>
+                        <span class="o_label">Requests</span>
+                    </div>
+                </a>
+            </xpath>
+        </field>
+    </record>
+    
+   
+</odoo>

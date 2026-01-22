@@ -1,0 +1,327 @@
+.custom-cronograma-table th, .custom-cronograma-table td {
+    padding: 0;
+    text-align: center;
+    border: 1px solid black;
+}
+.estilo-div {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    margin-top: -5px;   
+    border-bottom: 1px solid #b0b0b0; /* solo borde abajo, plomo claro */
+    background-color: transparent; 
+    margin-right: 5px;/* por si quieres sin fondo */
+}
+
+.table-body{
+    padding:20px;
+}
+
+.custom-cronograma-table tr.header-row {
+    background-color:rgb(5, 81, 128); /* Azul claro */
+    color: white; /* Letras blancas */
+}
+
+.custom-cronograma-table tr.header-meses {
+    background-color:rgb(132, 211, 113); /* Azul claro */
+    color: black; /* Letras blancas */
+}
+
+.mantenimiento-col {
+    width: 5px !important; 
+    min-width: 5px;
+    max-width: 5px;
+    padding:0px; 
+}
+
+.filters-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;  /* Reduce el espacio entre filtros */
+    padding: 5px;  /* Ajusta el espacio interno */
+    flex-wrap: nowrap;
+}
+
+.filters-container > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 130px;
+}
+
+.button-container {
+    margin-left: auto;
+}
+
+.btn-cronogram {
+    padding: 8px 12px;
+    border: none;
+    width: 50px;
+    background-color:#71639e;
+    color: white;
+    border-radius:0;
+    cursor: pointer;
+}
+
+
+.imput-custom{
+    border-radius:10px;
+    background-color:rgba(180, 187, 196, 0.36);
+}
+
+.grafico{
+    width:500px;
+    height:300px;
+}
+
+.custom-cronograma-table {
+    width: 100%;
+    max-width: 100vw; /* Evita que la tabla sea más grande que la pantalla */
+    table-layout: fixed; /* Distribuye el ancho equitativamente */
+    border-collapse: collapse;
+
+}
+
+.custom-cronograma-table th, 
+.custom-cronograma-table td {
+    padding: 0px;
+    text-align: center;
+    border: 1px solid black;
+    word-wrap: break-word;
+    overflow: hidden;
+    white-space: nowrap; /* Evita que el texto se desborde */
+    text-overflow: ellipsis; 
+}
+
+.custom-cronograma-table th.semanas-col, 
+.custom-cronograma-table td.semanas-col,
+.custom-cronograma-table td.mantenimiento-col {
+    width: 20px !important; /* Tamaño uniforme para todas las celdas */
+    min-width: 20px !important;
+    max-width: 20px !important;
+    padding: 0px; /* Elimina el padding extra */
+    font-size: 10px;
+}
+
+.custom-cronograma-table td.mantenimiento-completado {
+    background-color: #04f900;
+    color: rgba(255, 255, 255, 0);
+    width: 20px !important; 
+    min-width: 20px !important;
+    max-width: 20px !important;
+    padding: 0px;
+}
+
+.custom-cronograma-table td.mantenimiento-programado {
+    background-color: #3813df;
+    color: rgba(184, 184, 184, 0);
+    width: 20px !important; 
+    min-width: 20px !important;
+    max-width: 20px !important;
+    padding: 0px;
+}
+
+.mantenimiento-atrasado {
+    background-color: yellow !important; 
+    color: rgba(184, 184, 184, 0);/* Se usa !important para asegurar que tenga prioridad */
+}
+
+.mantenimiento-no-completado {
+    background-color: rgb(255, 0, 0) !important; 
+    color: rgba(184, 184, 184, 0);/* Se usa !important para asegurar que tenga prioridad */
+}
+
+
+/* Redistribución de anchos */
+.custom-cronograma-table th.equipo-col, 
+.custom-cronograma-table td.equipo-col {
+    width: 20% !important; /* Reducido */
+    font-size: 11px;
+}
+
+.custom-cronograma-table th.cliente-col, 
+.custom-cronograma-table td.cliente-col {
+    width: 30% !important; /* Aumentado */
+    font-size: 11px;
+}
+
+.custom-cronograma-table th.serial-col, 
+.custom-cronograma-table td.serial-col {
+    width: 10% !important;
+    font-size: 11px;
+}
+
+.custom_ribbon {
+    z-index: 999; /* Asegura que esté por encima del contenido */
+}
+.custom_ribbon_kanban {
+    font-size: 10px !important; /* Cambiar el tamaño de la fuente a 10px */
+}
+
+.row_class {
+    display: flex;
+    justify-content: space-between; /* Distribuye el espacio entre los 3 contenedores */
+    align-items: flex-start; /* Alinea todos los elementos al principio */
+    gap: 10px; /* Espacio entre los contenedores */
+}
+
+.indicators {
+    display: flex;
+    padding: 40px;
+    flex-direction: row; /* Alinea los indicadores horizontalmente */
+    gap: 20px; /* Menos espacio entre los dos indicadores */
+    flex: 1; /* El contenedor de indicadores ocupa el mismo espacio */
+    min-width: 150px; /* Asegura un tamaño mínimo para los indicadores */
+    align-items: flex-start; /* Alinea los elementos al principio del contenedor (verticalmente) */
+}
+
+.indicator-completados, 
+.indicator-no-completados {
+    border: 1px solid #949090;
+    padding: 15px;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 120px;
+    margin-right: 10px;
+}
+
+
+.indicator-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px; /* Espacio entre el título y el valor */
+}
+
+.indicator-value {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+
+
+.button-container {
+    display: inline-block; /* Asegura que los botones se alineen horizontalmente */
+    margin-right: 10px; /* Controla el espacio entre los botones */
+    flex-direction: row; 
+}
+
+.indicator-box {
+    display: flex;
+    flex-direction: column;
+    align-items: top;
+    justify-content: top;
+    padding: 8px;
+    border-radius: 5px;
+    width: 120px;
+    text-align: center;
+    font-size: 12px; /* Letra más pequeña */
+    font-weight: bold;
+}
+
+.indicator-value {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 14px; /* Tamaño menor para los números */
+}
+
+.indicator-completados { background-color: rgb(85, 226, 85); color: black; } /* Verde menos intenso */
+.indicator-no-completados { background-color: rgb(238, 122, 93); color: black; } /* Rojo menos intenso */
+.indicator-atrasados { background-color: rgb(197, 197, 62); color: black; } /* Amarillo menos intenso */
+.indicator-programados { background-color: rgb(88, 80, 196); color: black; } /* Azul menos intenso */
+.indicador-parado {  background-color: rgb(235, 141, 0); color: black;}
+
+.o-filter-value {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 10px;
+}
+
+.year-selector {
+    font-size: 14px;
+    border-bottom: 1px solid #ccc;
+    border-top: 0px solid #6e6969;
+    border-left: 0px solid #ccc;
+    border-right: 0px solid #ccc;
+    background-color: #f9f9f9;
+    width: 80px; 
+    font-size: 12px; 
+    margin-top: -5px;     /* Hacia arriba */
+    margin-left: 10px;    /* Mueve hacia la derecha */
+}
+
+
+
+.date-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    border-bottom:  1px solid #ccc;
+    border-top:  0px solid #6e6969;
+    border-left:  0px solid #ccc;
+    border-right:  0px solid #ccc;
+}
+
+.date-filter label {
+    font-weight: bold;
+}
+
+.date-filter input {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.date-filter input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.o-filter-value input[type="date"] {
+    border: none; 
+    border-bottom: 1px solid #ccc; 
+    background-color: transparent; 
+}
+
+.kanban-card-header {
+    background-color: #bfe2bec4; /* Verde claro */
+    color: #000000; /* Texto verde más oscuro */
+    padding: 6px;
+    font-weight: bold;
+    text-align: center;
+    border-radius:0;
+}
+
+.buton_start{
+    background-color: #78e676;
+    color:black;
+    width: 80px;
+    font-size: 12px;
+    padding:3px;
+    border-radius: 0px;
+}
+
+.buton_end{
+    background-color: #e44f4f;
+    color:rgb(255, 255, 255);
+    width: 80px;
+    font-size: 12px;
+    padding:3px;
+    border-radius: 0px;
+}
+
+.filter_date{
+    color:#8a8a8a;
+}
+
+td.mantenimiento-parado {
+    background-color: orange !important;
+    color:#dadada00;
+}

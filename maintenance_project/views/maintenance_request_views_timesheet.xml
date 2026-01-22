@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="timesheet_action_from_request" model="ir.actions.act_window">
+        <field name="name">Timesheets</field>
+        <field name="res_model">account.analytic.line</field>
+        <field name="search_view_id" ref="hr_timesheet_line_search" />
+        <field
+            name="domain"
+        >[('project_id', '!=', False), ('maintenance_request_id', '!=', False)]</field>
+    </record>
+    
+    <record
+        id="timesheet_action_view_from_request_tree"
+        model="ir.actions.act_window.view"
+     >
+        <field name="sequence" eval="5" />
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="hr_timesheet.timesheet_view_tree_user" />
+        <field name="act_window_id" ref="timesheet_action_from_request" />
+    </record>
+
+    <record
+        id="timesheet_action_view_from_request_form"
+        model="ir.actions.act_window.view"
+     >
+        <field name="sequence" eval="10" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hr_timesheet_line_form" />
+        <field name="act_window_id" ref="timesheet_action_from_request" />
+    </record>
+
+    <!-- maintenance.request: view inheritance -->
+    <record id="hr_equipment_request_view_tree" model="ir.ui.view">
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="stage_id" position="after">
+                <field
+                    name="timesheet_total_hours"
+                    groups="maintenance.group_equipment_manager"
+                    widget="timesheet_uom"
+                />
+            </field>
+        </field>
+    </record>
+
+    
+</odoo>

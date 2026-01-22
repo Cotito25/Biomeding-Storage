@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sh_helpdesk_ticket_seq" model="ir.sequence">
+        <field name="name">Helpdesk Ticket Sequence</field>
+        <field name="code">sh.helpdesk.ticket</field>
+        <field name="prefix">CASO/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="helpdesk_tikcet_dashboard" model="ticket.dashboard">
+        <field name="name">Ticket Dashboard</field>
+    </record>
+
+    <odoo>
+    <record id="seq_helpdesk_problem" model="ir.sequence">
+        <field name="name">Secuencia Problemas</field>
+        <field name="code">helpdesk.problem.sequence</field>
+        <field name="prefix"></field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
+
+</odoo>

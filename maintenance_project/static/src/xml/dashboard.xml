@@ -1,0 +1,231 @@
+<templates xml:space="preserve">
+    <t t-name="maintenance_project.dashboard_cronogram_template" owl="1">
+        <div class="table-body">
+        <div class="o-filter-value">
+            
+        </div>
+            <div class="container" style="text-align: center; padding: 15px; width: 100%; margin: 0 auto;">
+                <h3 style="margin-bottom: 20px; color: #4a4a4a; font-size: 36px; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);">
+                    Cronograma de Mantenimientos
+                </h3>
+            </div>
+
+
+           <div class="filters-container" style="background-color: #f9f9f9; padding: 15px 15px 20px 15px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <t t-if="state.isAdmin">
+                    <div>
+                        <select class="year-selector" t-model="state.currentYear" t-on-change="updateYear">
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                        </select>
+                    </div>
+
+                    <div class="o-filter-value">
+                        <input class="filter_date" type="date" id="startDate" t-on-change="onStartDateChange"/>
+                    </div>
+                    <div class="o-filter-value">
+                        <input class="filter_date" type="date" id="endDate" t-on-change="onEndDateChange"/>
+                    </div>
+                    <div class="o-filter-value"  style="color: #8a8a8a;">
+                        <Many2XAutocomplete t-props="many2XAutocompletePropsResponsable" />
+                    </div>
+                    <div class="o-filter-value" style="color: #8a8a8a;">
+                        <Many2XAutocomplete t-props="many2XAutocompletePropsCliente" />
+                    </div>
+                    <div class="o-filter-value" style="color: #8a8a8a;">
+                        <Many2XAutocomplete t-props="many2XAutocompletePropsDepartamento" />
+                    </div>
+                    <div >
+                        <input 
+                            class="estilo-div" 
+                            type="text" 
+                            t-model="state.serialSearch" 
+                            placeholder="Ingrese serial" 
+                            t-on-input="onSerialInputChange" 
+                        />
+                    </div>
+                    <button t-on-click="clearFilters" class="btn-cronogram"><span class="fa fa-eraser"></span> </button>
+                    <button t-on-click="exportToExcel" class="btn-cronogram"> <span class="fa fa-download"></span></button>
+                    <button t-on-click="exportResumenPorTecnico" class="btn-cronogram"><span class="fa fa-table"></span></button>
+                        
+                        
+                    
+                </t>
+                <t t-else="">
+                        <div >
+                            <select class="year-selector" t-model="state.currentYear" t-on-change="updateYear">
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                            </select>
+                        </div>
+                        <div class="o-filter-value" >
+                            <input class="filter_date" type="date" id="startDate" t-on-change="onStartDateChange"/>
+                        </div>
+                        <div class="o-filter-value">
+                            <input class="filter_date" type="date" id="endDate" t-on-change="onEndDateChange"/>
+                        </div>
+                        <div class="o-filter-value">
+                            <Many2XAutocomplete t-props="many2XAutocompletePropsCliente" />
+                        </div>
+                        <div>
+                            <input class="estilo-div" type="text" t-model="state.serialSearch" placeholder="Ingrese serial" t-on-input="onSerialInputChange" />
+                        </div>
+                        <button t-on-click="clearFilters" class="btn-cronogram"><span class="fa fa-eraser"></span> </button>
+                        <button t-on-click="exportToExcel" class="btn-cronogram"> <span class="fa fa-download"></span></button>
+                </t>
+            </div>
+
+            <div class="row_class">
+                <div class="grafico">
+                    <canvas id="mantenimientosChart"></canvas>
+                </div>
+                <div class="indicators">
+                    <div class="indicator-box indicator-programados">
+                            <span class="indicator-title">PROGRAMADOS</span>
+                            <span class="indicator-value">
+                                <t t-esc="state.indicadores.programados" /> | <t t-esc="state.indicadores.programados_percentage" />%
+                            </span>
+                    </div>  
+
+                    <div class="indicator-box indicator-atrasados">
+                        <span class="indicator-title">ATRASADOS</span>
+                        <span class="indicator-value">
+                            <t t-esc="state.indicadores.atrasados" /> | <t t-esc="state.indicadores.atrasados_percentage" />%
+                        </span>
+                    </div>
+
+                    <div class="indicator-box indicator-completados">
+                        <span class="indicator-title">COMPLETOS</span>
+                        <span class="indicator-value">
+                            <t t-esc="state.indicadores.completados" /> | <t t-esc="state.indicadores.completados_percentage" />%
+                        </span>
+                    </div>
+
+                </div>
+               
+            </div>
+
+            <table class="table table-bordered custom-cronograma-table">
+                <thead>
+                    <tr class="header-meses">
+                        <th style="width: 500px;" colspan="4"></th>
+                        <th colspan="4">Enero</th>
+                        <th colspan="4">Febrero</th>
+                        <th colspan="4">Marzo</th>
+                        <th colspan="4">Abril</th>
+                        <th colspan="4">Mayo</th>
+                        <th colspan="4">Junio</th>
+                        <th colspan="4">Julio</th>
+                        <th colspan="4">Agosto</th>
+                        <th colspan="4">Septiembre</th>
+                        <th colspan="4">Octubre</th>
+                        <th colspan="4">Noviembre</th>
+                        <th colspan="4">Diciembre</th>
+                    </tr>
+                    <tr class="header-row">
+                        <th class="cliente-col">Cliente</th>
+                        <th class="equipo-col">Equipo</th>
+                        <th class="serial-col">Serial</th>
+                        <th class="serial-col">Frecuencia</th>
+                        <th class="semanas-col" id="1">1</th>
+                        <th class="semanas-col" id="2">2</th>
+                        <th class="semanas-col" id="3">3</th>
+                        <th class="semanas-col" id="4">4</th>
+                        <th class="semanas-col" id="5">1</th>
+                        <th class="semanas-col" id="6">2</th>
+                        <th class="semanas-col" id="7">3</th>
+                        <th class="semanas-col" id="8">4</th>
+                        <th class="semanas-col" id="9">1</th>
+                        <th class="semanas-col" id="10">2</th>
+                        <th class="semanas-col" id="11">3</th>
+                        <th class="semanas-col" id="12">4</th>
+                        <th class="semanas-col" id="13">1</th>
+                        <th class="semanas-col" id="14">2</th>
+                        <th class="semanas-col" id="15">3</th>
+                        <th class="semanas-col" id="16">4</th>
+                        <th class="semanas-col" id="17">1</th>
+                        <th class="semanas-col" id="18">2</th>
+                        <th class="semanas-col" id="19">3</th>
+                        <th class="semanas-col" id="20">4</th>
+                        <th class="semanas-col" id="21">1</th>
+                        <th class="semanas-col" id="22">2</th>
+                        <th class="semanas-col" id="23">3</th>
+                        <th class="semanas-col" id="24">4</th>
+                        <th class="semanas-col" id="25">1</th>
+                        <th class="semanas-col" id="26">2</th>
+                        <th class="semanas-col" id="27">3</th>
+                        <th class="semanas-col" id="28">4</th>
+                        <th class="semanas-col" id="29">1</th>
+                        <th class="semanas-col" id="30">2</th>
+                        <th class="semanas-col" id="31">3</th>
+                        <th class="semanas-col" id="32">4</th>
+                        <th class="semanas-col" id="33">1</th>
+                        <th class="semanas-col" id="34">2</th>
+                        <th class="semanas-col" id="35">3</th>
+                        <th class="semanas-col" id="36">4</th>
+                        <th class="semanas-col" id="37">1</th>
+                        <th class="semanas-col" id="38">2</th>
+                        <th class="semanas-col" id="39">3</th>
+                        <th class="semanas-col" id="40">4</th>
+                        <th class="semanas-col" id="41">1</th>
+                        <th class="semanas-col" id="42">2</th>
+                        <th class="semanas-col" id="43">3</th>
+                        <th class="semanas-col" id="44">4</th>
+                        <th class="semanas-col" id="45">1</th>
+                        <th class="semanas-col" id="46">2</th>
+                        <th class="semanas-col" id="47">3</th>
+                        <th class="semanas-col" id="48">4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="state.mantenimientoData" t-as="equipo" t-key="equipo.equipo">
+                    
+                        <tr>
+                            <td class="cliente-col">
+                                <span class="tooltip-text" t-att-title="equipo.cliente">
+                                    <t t-esc="equipo.cliente" />
+                                </span>
+                            </td>
+                            <td class="equipo-col"><t t-esc="equipo.modelo" />-<t t-esc="equipo.area" /></td>
+                            <td class="serial-col"><t t-esc="equipo.serial" /></td>
+                            <td class="serial-col"><t t-esc="equipo.frequency" /></td>
+                            
+                            <t t-foreach="Array.from({length: 48}, (_, i) => i + 1)" t-as="semana" t-key="semana">
+                                <t t-set="mantenimiento" t-value="equipo.mantenimientos.find(m => m.semana == semana)" />
+                                <td class="mantenimiento-clickable mantenimiento-estado"
+                                    t-att-data-id="mantenimiento ? mantenimiento.id : ''"
+                                    t-att-class="mantenimiento
+                                        ? (mantenimiento.atrasado
+                                            ? 'mantenimiento-atrasado'
+                                            : mantenimiento.estado
+                                                ? 'mantenimiento-completado'
+                                                : 'mantenimiento-programado')
+                                        : ''"
+                                    t-att-style="(semana % 4 === 0) ? 'border-right: 2px solid black;' : ''">
+
+                                    <t t-esc="mantenimiento
+                                        ? (mantenimiento.atrasado
+                                            ? '1'
+                                            : mantenimiento.estado
+                                                ? '3'
+                                                : '4')
+                                        : ''" />
+                                </td>
+
+                            </t>
+
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>
